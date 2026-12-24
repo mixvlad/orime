@@ -1,0 +1,577 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Locale = "en" | "ru";
+
+const LS_LOCALE_KEY = "orime-locale";
+
+function detectInitialLocale(): Locale {
+  try {
+    const saved = localStorage.getItem(LS_LOCALE_KEY);
+    if (saved === "en" || saved === "ru") return saved;
+  } catch {
+    // ignore storage errors
+  }
+  if (typeof navigator !== "undefined") {
+    const lang = (navigator.language || "").toLowerCase();
+    if (lang.startsWith("ru")) return "ru";
+  }
+  return "en";
+}
+
+export const STRINGS = {
+  en: {
+    brand: "Orime",
+    // Navigation & sidebar
+    navPrimaryAria: "Primary lists",
+    search: "Search",
+    inbox: "Inbox",
+    today: "Today",
+    upcoming: "Upcoming",
+    upcomingAndDeadlines: "Upcoming & Deadlines",
+    allTasks: "All Tasks",
+    decisions: "Decisions",
+    decisionsTable: "Decisions",
+    logbook: "Logbook",
+    logbookDone: "Logbook (Done)",
+    sections: "Notes",
+    quickEntry: "Quick entry",
+    quickEntryShort: "New",
+    quickEntryTitle: "Quick entry (⌘⇧E)",
+    hideSidebar: "Hide sidebar (⌘\\)",
+    showSidebar: "Show sidebar",
+    newPage: "New page",
+    newFolder: "New folder",
+    localFolder: "Local folder",
+    shortcuts: "Keyboard shortcuts",
+    importNotion: "Import Notion export (Markdown & CSV .zip)",
+    importNotionAria: "Import from Notion",
+    toggleTheme: "Light / dark theme",
+    toggleThemeAria: "Switch theme",
+    toggleLocale: "Switch language (EN / RU)",
+    gitDirtyTitle: (n: number) =>
+      `${n} uncommitted file(s) in Git. Click to sync now (auto-sync runs every 2 min).`,
+    gitCleanTitle: "All notes are synced with Git",
+
+    // Breadcrumbs & topbar
+    tasksCrumb: "Tasks",
+    moveDoneBtn: (n: number) => `To Done (${n})`,
+    movingDone: "Moving…",
+    moveDoneTitle: (n: number) => `Move ${n} completed task(s) to Done (⌘⇧L)`,
+    externalReload: "Updated on disk — reload",
+    saving: "Saving…",
+    savedMd: "Saved to .md",
+    saveError: "Save error",
+    pageActions: "Page actions",
+    addProperty: "Add property",
+    hideMetaProps: "Hide file metadata",
+    showMetaProps: "Show file metadata",
+    deletePage: "Delete page",
+    updatedLabel: "Updated",
+    importedLabel: "Imported",
+    untitled: "Untitled",
+    addIcon: "Add icon",
+    changeIcon: "Change icon",
+    changeOrRemoveIcon: "Change or remove icon",
+    changeFolderIcon: "Change folder icon",
+    collapseSub: "Collapse nested",
+    expandSub: "Expand nested",
+    createSubpageIn: (name: string) => `New subpage in "${name}"`,
+    createNoteIn: (name: string) => `New note in ${name}`,
+    renameFolder: "Rename folder",
+    deleteFolder: "Delete folder",
+    completedOf: (done: number, total: number) => `Done ${done} of ${total}`,
+    completedPct: (done: number, total: number, pct: number) =>
+      `Done ${done} of ${total} (${pct}%)`,
+    toggleStatusTitle: "Click to toggle status",
+    selectOrCreate: "Select a page on the left or create a new one.",
+
+    // Prompts & toasts
+    propPrompt: "Property name (e.g. status, area, pr, tags):",
+    defaultStatusOpen: "open",
+    defaultStatusDone: "done",
+    newNoteDefaultTitle: "Untitled",
+    newFolderPrompt: "New folder name:",
+    folderCreated: (p: string) => `Folder "${p}" created`,
+    movedTo: (dest: string) => `Moved to ${dest || "root"}`,
+    moveFailed: "Could not move item",
+    renameFolderPrompt: "New folder name:",
+    folderRenamed: (name: string) => `Folder renamed to "${name}"`,
+    renameFolderFailed: "Could not rename folder",
+    deleteFolderConfirm: (name: string) =>
+      `Delete folder "${name}" and everything inside it?`,
+    folderDeleted: (name: string) => `Folder "${name}" deleted`,
+    deleteNoteConfirm: (name: string) => `Delete "${name}" from disk?`,
+    pageReloadedFromDisk: "Page reloaded from disk",
+    noDoneToMove: "No completed tasks to move",
+    movedToDoneToast: (n: number, month: string) => `Moved to Done (${n}) → ${month}`,
+    moveDoneFailed: "Could not archive completed tasks",
+    addedToast: (label: string) => `Added → ${label}`,
+    taskUpdateFailed: "Could not update task",
+    gitSyncing: "Syncing with Git…",
+    gitCommitMsg: "Manual notes sync",
+    gitLocalOnly: "Saved locally, but remote is unreachable",
+    gitRemoteErr: (msg: string) => `Remote unreachable: ${msg}`,
+    gitSyncedOk: "Synced with Git ✓",
+    gitLocalSaved: "Committed to local Git",
+    gitAlreadySynced: "Everything is already synced",
+    gitError: "Git sync failed",
+    notionImporting: "Importing Notion archive…",
+    notionDone: (notes: number, assets: number, folder: string) =>
+      `Imported ${notes} notes, ${assets} assets → ${folder}/`,
+    notionFailed: "Notion import failed",
+    iconSaveFailed: "Could not save icon",
+
+    // Property labels
+    propLabels: {
+      status: "Status",
+      area: "Area",
+      pr: "PR / Flag",
+      effort: "Effort",
+      recommendation: "Note",
+      source: "Source",
+      project: "Project",
+      imported_from: "Imported",
+      updated: "Updated",
+    } as Record<string, string>,
+
+    // TasksView
+    loadingTasks: "Loading tasks…",
+    todayEmptyTitle: "Nothing scheduled for today",
+    todayEmptySub:
+      'Hover any task in "All Tasks" and click ★ to pull it into Today, or add a new one.',
+    pickFromAll: "Pick from All Tasks",
+    newForToday: "New for Today",
+    evening: "This Evening",
+    upcomingDeadlinesEmpty: "No tasks with deadlines yet",
+    upcomingDatesEmpty: "No scheduled tasks yet",
+    upcomingEmptySub:
+      'Expand any task and set a start date in "When" or a deadline flag — it will appear here automatically.',
+    goToAllTasks: "Go to All Tasks",
+    bucketOverdueToday: "Overdue & Today",
+    bucketTomorrow: (short: string) => `Tomorrow · ${short}`,
+    bucketWeek: "This Week",
+    bucketLater: "Later",
+    filterEmpty: "No tasks match your filter",
+    somedayEmpty: 'Nothing in "Someday" yet',
+    noOpenTasks: "No open tasks",
+    groupByProject: "By page",
+    groupByProjectTitle: "Group tasks by source page",
+    addTaskBtn: "Task",
+    byDates: "Scheduled",
+    deadlines: "Deadlines",
+    activeTab: "Active",
+    somedayTab: "Someday",
+    filterPlaceholder: "Filter…",
+    allChip: "All",
+    allTags: "All tags",
+    taskTitleAria: "Task title",
+    uncheckTaskAria: "Mark task active",
+    checkTaskAria: "Complete task",
+    openFileTitle: (p: string) => `Open ${p}`,
+    uncheckStepAria: "Uncheck step",
+    checkStepAria: "Complete step",
+    addStepPlaceholder: "Add checklist item…",
+    whenBtn: "When",
+    deadlineBtn: "Deadline",
+    collapseBtn: "Done",
+    yellowDotTitle: "Surfaced in Today by schedule or deadline",
+    stepsTitle: (done: number, total: number) => `Checklist: ${done} of ${total}`,
+    hasNoteTitle: "Has notes",
+    attachmentsTitle: (n: number) => `Attachments: ${n}`,
+    changeWhenTitle: "Change start date",
+    deadlineTitle: (iso: string) => `Deadline: ${iso}`,
+    pullToToday: "Schedule for Today",
+    daysShort: (n: number) => `${n}d`,
+    somedayShort: "Someday",
+
+    // DatePickerPopover
+    whenStartHead: "When",
+    deadlineHead: "Deadline",
+    close: "Close",
+    whenPlaceholder: "tomorrow, fri, in 3 days…",
+    deadlinePlaceholder: "Dec 31, sat, in 5d…",
+    tomorrow: "Tomorrow",
+    endOfWeek: "End of week",
+    nextWeek: "In a week",
+    clear: "Clear",
+
+    // QuickEntryModal
+    saveToAria: "Save destination",
+    tasksTab: "Tasks",
+    pageTab: "Page",
+    inboxPlaceholder: "Thought, link, or note for Inbox…",
+    taskPlaceholder: "New task…",
+    noteDetailsPlaceholder: "Notes or link (optional)",
+    targetPageAria: "Target page",
+    pageSectionAria: "Page section",
+    appendBottom: "Bottom of page",
+    whenShort: "When",
+    deadlineShort: "Deadline",
+    addBtn: "Add",
+    saveFailed: "Could not save",
+
+    // QuickFindModal
+    quickFindAria: "Quick Find",
+    quickFindPlaceholder: "Jump to page, heading, or search text…",
+    toggleSearchScope: "Toggle search scope (Tab)",
+    scopeTextArchive: "Text & archive",
+    scopeTitles: "Titles",
+    sectionQuickJump: "Quick Jump",
+    sectionRecent: "Recent",
+    sectionPages: "Pages",
+    sectionHeadings: "Headings",
+    sectionContinue: "Keep searching",
+    deepSearchAction: (q: string) => `Search text & archive for "${q}"`,
+    sectionArchive: "Archive & logbook",
+    sectionInText: "In note text",
+    badgeArchive: "Archive",
+    searchingDeep: "Searching text & archive…",
+    nothingFound: "Nothing found",
+    qfSelect: "navigate",
+    qfOpen: "open",
+    qfTitlesOnly: "titles only",
+    qfTextArchive: "text & archive",
+    qfClose: "close",
+
+    // ShortcutsModal
+    shortcutsTitle: "Keyboard shortcuts",
+    shortcutsList: [
+      { keys: ["⌘", "K"], label: "Quick Find (Tab — search text and archive)" },
+      { keys: ["⌘", "⇧", "E"], label: "Quick Entry without leaving the page" },
+      { keys: ["⌘", "⇧", "4"], label: "Toggle block or image into a To-do" },
+      { keys: ["⌘", "⇧", "L"], label: "Archive completed tasks to Done" },
+      { keys: ["⌘", "\\"], label: "Show or hide sidebar" },
+      { keys: ["/"], label: "Block slash menu in editor" },
+      { keys: ["⌘", "V"], label: "Paste screenshot inside a task" },
+      { keys: ["fn", "⌫"], label: "Pull image below into current task" },
+    ],
+
+    // EmojiPickerPopover
+    emojiPlaceholder: "Paste any emoji (⌃⌘Space) + Enter",
+    removeIcon: "Remove icon",
+
+    // BlockEditor menu
+    turnInto: "Turn into",
+    duplicate: "Duplicate",
+    color: "Color",
+    deleteBlock: "Delete",
+    turnIntoTargets: {
+      checkListItem: "To-do list",
+      paragraph: "Text",
+      h1: "Heading 1",
+      h2: "Heading 2",
+      h3: "Heading 3",
+      bulletListItem: "Bulleted list",
+      numberedListItem: "Numbered list",
+      quote: "Quote",
+      codeBlock: "Code block",
+    },
+
+    // DecisionsTable
+    decisionsSubtitle: (folder: string) =>
+      `Live table over Markdown files in ${folder}. Clicking a status updates YAML frontmatter directly.`,
+    decisionsOpenTab: (n: number) => `Open (${n})`,
+    decisionsAllTab: (n: number) => `All (${n})`,
+    decisionsDoneTab: (n: number) => `Decided (${n})`,
+    colQuestion: "Decision",
+    colArea: "Area",
+    colStatus: "Status",
+    colPr: "PR / Flag",
+    colRec: "Note",
+    colEffort: "Effort",
+    decisionsEmpty: "Nothing here yet.",
+    decisionStatusDone: "decided",
+    decisionStatusOpen: "open",
+  },
+  ru: {
+    brand: "Orime",
+    navPrimaryAria: "Основные списки",
+    search: "Поиск",
+    inbox: "Входящие",
+    today: "Сегодня",
+    upcoming: "Ближайшие",
+    upcomingAndDeadlines: "Ближайшие и дедлайны",
+    allTasks: "Все задачи",
+    decisions: "Решения",
+    decisionsTable: "Таблица решений",
+    logbook: "Журнал",
+    logbookDone: "Журнал (Done)",
+    sections: "Разделы",
+    quickEntry: "Быстрая запись",
+    quickEntryShort: "Запись",
+    quickEntryTitle: "Быстрая запись (⌘⇧E)",
+    hideSidebar: "Скрыть панель (⌘\\)",
+    showSidebar: "Показать панель",
+    newPage: "Новая страница",
+    newFolder: "Новая папка",
+    localFolder: "Локальная папка",
+    shortcuts: "Горячие клавиши",
+    importNotion: "Импорт экспорта из Notion (Markdown & CSV .zip)",
+    importNotionAria: "Импорт из Notion",
+    toggleTheme: "Светлая / тёмная тема",
+    toggleThemeAria: "Переключить тему",
+    toggleLocale: "Сменить язык (EN / RU)",
+    gitDirtyTitle: (n: number) =>
+      `Несохранённых в Git файлов: ${n}. Нажми для коммита (автоснимок раз в 2 мин).`,
+    gitCleanTitle: "Все заметки сохранены в Git",
+
+    tasksCrumb: "Задачи",
+    moveDoneBtn: (n: number) => `В Done (${n})`,
+    movingDone: "Переношу…",
+    moveDoneTitle: (n: number) => `Перенести выполненные задачи (${n}) в Done (⌘⇧L)`,
+    externalReload: "Обновлено на диске — подгрузить",
+    saving: "Сохраняю…",
+    savedMd: "Сохранено в .md",
+    saveError: "Ошибка записи",
+    pageActions: "Действия со страницей",
+    addProperty: "Добавить свойство",
+    hideMetaProps: "Скрыть служебные свойства",
+    showMetaProps: "Показать свойства файла",
+    deletePage: "Удалить страницу",
+    updatedLabel: "Обновлено",
+    importedLabel: "Импорт",
+    untitled: "Без названия",
+    addIcon: "Добавить иконку",
+    changeIcon: "Изменить иконку",
+    changeOrRemoveIcon: "Изменить или убрать иконку",
+    changeFolderIcon: "Изменить иконку папки",
+    collapseSub: "Свернуть вложенные",
+    expandSub: "Раскрыть вложенные",
+    createSubpageIn: (name: string) => `Создать подстраницу в «${name}»`,
+    createNoteIn: (name: string) => `Создать заметку в ${name}`,
+    renameFolder: "Переименовать папку",
+    deleteFolder: "Удалить папку",
+    completedOf: (done: number, total: number) => `Выполнено ${done} из ${total}`,
+    completedPct: (done: number, total: number, pct: number) =>
+      `Выполнено ${done} из ${total} (${pct}%)`,
+    toggleStatusTitle: "Нажми, чтобы переключить статус",
+    selectOrCreate: "Выбери страницу слева или создай новую.",
+
+    propPrompt: "Название свойства (например: status, area, pr, tags):",
+    defaultStatusOpen: "ждет решения",
+    defaultStatusDone: "решено",
+    newNoteDefaultTitle: "Новая заметка",
+    newFolderPrompt: "Название новой папки:",
+    folderCreated: (p: string) => `Папка «${p}» создана`,
+    movedTo: (dest: string) => `Перемещено в ${dest || "корень"}`,
+    moveFailed: "Не удалось переместить",
+    renameFolderPrompt: "Новое название папки:",
+    folderRenamed: (name: string) => `Папка переименована в «${name}»`,
+    renameFolderFailed: "Не удалось переименовать папку",
+    deleteFolderConfirm: (name: string) =>
+      `Удалить папку «${name}» вместе со всем содержимым?`,
+    folderDeleted: (name: string) => `Папка «${name}» удалена`,
+    deleteNoteConfirm: (name: string) => `Удалить «${name}» с диска?`,
+    pageReloadedFromDisk: "Страница обновлена с диска",
+    noDoneToMove: "Нет выполненных задач для переноса",
+    movedToDoneToast: (n: number, month: string) => `Перенесено в Done (${n}) → ${month}`,
+    moveDoneFailed: "Не удалось перенести выполненное",
+    addedToast: (label: string) => `Добавлено → ${label}`,
+    taskUpdateFailed: "Не удалось обновить задачу",
+    gitSyncing: "Синхронизирую с Git…",
+    gitCommitMsg: "Ручной синк заметок",
+    gitLocalOnly: "Сохранено локально, но удалённый Git недоступен",
+    gitRemoteErr: (msg: string) => `Git недоступен: ${msg}`,
+    gitSyncedOk: "Синхронизировано с Git ✓",
+    gitLocalSaved: "Сохранено в локальный Git",
+    gitAlreadySynced: "Все изменения уже синхронизированы",
+    gitError: "Ошибка Git-синка",
+    notionImporting: "Импортирую архив Notion…",
+    notionDone: (notes: number, assets: number, folder: string) =>
+      `Импорт готов: ${notes} заметок, ${assets} файлов → ${folder}/`,
+    notionFailed: "Ошибка импорта Notion",
+    iconSaveFailed: "Не удалось сохранить иконку",
+
+    propLabels: {
+      status: "Статус",
+      area: "Раздел",
+      pr: "PR / Флаг",
+      effort: "Работа",
+      recommendation: "Совет агента",
+      source: "Источник",
+      project: "Проект",
+      imported_from: "Импорт",
+      updated: "Обновлено",
+    } as Record<string, string>,
+
+    loadingTasks: "Загружаю задачи…",
+    todayEmptyTitle: "На сегодня пока ничего не запланировано",
+    todayEmptySub:
+      "Наведите на любую задачу во «Всех задачах» и нажмите ★, чтобы перенести её на сегодня, или добавьте новую.",
+    pickFromAll: "Выбрать из всех задач",
+    newForToday: "Новая на сегодня",
+    evening: "Вечером",
+    upcomingDeadlinesEmpty: "Задач с дедлайнами пока нет",
+    upcomingDatesEmpty: "Запланированных задач пока нет",
+    upcomingEmptySub:
+      "Раскройте любую задачу и задайте дату в «Когда» или срок под флажком «Дедлайн» — они автоматически появятся здесь.",
+    goToAllTasks: "Перейти ко всем задачам",
+    bucketOverdueToday: "Просрочено и сегодня",
+    bucketTomorrow: (short: string) => `Завтра · ${short}`,
+    bucketWeek: "На этой неделе",
+    bucketLater: "Позже",
+    filterEmpty: "По фильтру ничего не нашлось",
+    somedayEmpty: "В «Когда-нибудь» пусто",
+    noOpenTasks: "Нет открытых задач",
+    groupByProject: "По проектам",
+    groupByProjectTitle: "Группировать задачи по страницам",
+    addTaskBtn: "Задача",
+    byDates: "По датам",
+    deadlines: "Дедлайны",
+    activeTab: "Активные",
+    somedayTab: "Когда-нибудь",
+    filterPlaceholder: "Фильтр…",
+    allChip: "Все",
+    allTags: "Все теги",
+    taskTitleAria: "Название задачи",
+    uncheckTaskAria: "Вернуть задачу в активные",
+    checkTaskAria: "Выполнить задачу",
+    openFileTitle: (p: string) => `Открыть ${p}`,
+    uncheckStepAria: "Снять шаг",
+    checkStepAria: "Выполнить шаг",
+    addStepPlaceholder: "Добавить шаг…",
+    whenBtn: "Когда",
+    deadlineBtn: "Дедлайн",
+    collapseBtn: "Свернуть",
+    yellowDotTitle: "Появилось на сегодня по расписанию",
+    stepsTitle: (done: number, total: number) => `Шаги: ${done} из ${total}`,
+    hasNoteTitle: "Есть заметка",
+    attachmentsTitle: (n: number) => `Вложения: ${n}`,
+    changeWhenTitle: "Изменить дату начала",
+    deadlineTitle: (iso: string) => `Дедлайн: ${iso}`,
+    pullToToday: "Взять на сегодня",
+    daysShort: (n: number) => `${n} дн`,
+    somedayShort: "Потом",
+
+    whenStartHead: "Когда начать",
+    deadlineHead: "Крайний срок",
+    close: "Закрыть",
+    whenPlaceholder: "завтра, в пт, через 3 дня…",
+    deadlinePlaceholder: "31 дек, в сб, через 5 дн…",
+    tomorrow: "Завтра",
+    endOfWeek: "До конца недели",
+    nextWeek: "Через неделю",
+    clear: "Убрать",
+
+    saveToAria: "Куда сохранить",
+    tasksTab: "Задачи",
+    pageTab: "Страница",
+    inboxPlaceholder: "Мысль, ссылка или заметка во Входящие…",
+    taskPlaceholder: "Новая задача…",
+    noteDetailsPlaceholder: "Детали или ссылка (необязательно)",
+    targetPageAria: "Целевая страница",
+    pageSectionAria: "Раздел страницы",
+    appendBottom: "В конец страницы",
+    whenShort: "Когда",
+    deadlineShort: "Срок",
+    addBtn: "Добавить",
+    saveFailed: "Не удалось сохранить",
+
+    quickFindAria: "Быстрый поиск",
+    quickFindPlaceholder: "Перейти к странице, разделу или найти в тексте…",
+    toggleSearchScope: "Переключить режим поиска (Tab)",
+    scopeTextArchive: "Текст и архив",
+    scopeTitles: "Названия",
+    sectionQuickJump: "Быстрый переход",
+    sectionRecent: "Недавние",
+    sectionPages: "Страницы",
+    sectionHeadings: "Разделы",
+    sectionContinue: "Продолжить поиск",
+    deepSearchAction: (q: string) => `Искать в тексте и архиве «${q}»`,
+    sectionArchive: "Архив и журнал",
+    sectionInText: "В тексте заметок",
+    badgeArchive: "Архив",
+    searchingDeep: "Ищу по тексту и архиву…",
+    nothingFound: "Ничего не найдено",
+    qfSelect: "выбор",
+    qfOpen: "открыть",
+    qfTitlesOnly: "только названия",
+    qfTextArchive: "текст и архив",
+    qfClose: "закрыть",
+
+    shortcutsTitle: "Горячие клавиши",
+    shortcutsList: [
+      { keys: ["⌘", "K"], label: "Быстрый поиск (Tab — искать в тексте и архиве)" },
+      { keys: ["⌘", "⇧", "E"], label: "Быстрая запись без ухода со страницы" },
+      { keys: ["⌘", "⇧", "4"], label: "Превратить строку или картинку в To-do" },
+      { keys: ["⌘", "⇧", "L"], label: "Перенести выполненные задачи в Done" },
+      { keys: ["⌘", "\\"], label: "Показать или скрыть боковую панель" },
+      { keys: ["/"], label: "Меню блоков в редакторе" },
+      { keys: ["⌘", "V"], label: "Вставить скриншот внутрь задачи" },
+      { keys: ["fn", "⌫"], label: "Подтянуть картинку ниже внутрь задачи" },
+    ],
+
+    emojiPlaceholder: "Вставь любой эмодзи (⌃⌘Space) + Enter",
+    removeIcon: "Убрать иконку",
+
+    turnInto: "Превратить в",
+    duplicate: "Дублировать",
+    color: "Цвет",
+    deleteBlock: "Удалить",
+    turnIntoTargets: {
+      checkListItem: "Список задач (To-do)",
+      paragraph: "Обычный текст",
+      h1: "Заголовок 1",
+      h2: "Заголовок 2",
+      h3: "Заголовок 3",
+      bulletListItem: "Маркированный список",
+      numberedListItem: "Нумерованный список",
+      quote: "Цитата",
+      codeBlock: "Блок кода",
+    },
+
+    decisionsSubtitle: (folder: string) =>
+      `Живой вид поверх файлов в ${folder}. Клик по статусу сразу сохраняет его в YAML-шапку нужного .md.`,
+    decisionsOpenTab: (n: number) => `Ждут решения (${n})`,
+    decisionsAllTab: (n: number) => `Все (${n})`,
+    decisionsDoneTab: (n: number) => `Решённые (${n})`,
+    colQuestion: "Вопрос",
+    colArea: "Раздел",
+    colStatus: "Статус",
+    colPr: "PR / Флаг",
+    colRec: "Заметка",
+    colEffort: "Работа",
+    decisionsEmpty: "Здесь пусто.",
+    decisionStatusDone: "решено",
+    decisionStatusOpen: "ждет решения",
+  },
+} as const;
+
+export type Dict = (typeof STRINGS)[Locale];
+
+interface LocaleCtx {
+  locale: Locale;
+  setLocale: (next: Locale) => void;
+  t: Dict;
+}
+
+const LocaleContext = createContext<LocaleCtx>({
+  locale: "en",
+  setLocale: () => {},
+  t: STRINGS.en,
+});
+
+export function LocaleProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>(detectInitialLocale);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    try {
+      localStorage.setItem(LS_LOCALE_KEY, locale);
+    } catch {
+      // ignore
+    }
+  }, [locale]);
+
+  const setLocale = (next: Locale) => setLocaleState(next);
+
+  return (
+    <LocaleContext.Provider value={{ locale, setLocale, t: STRINGS[locale] }}>
+      {children}
+    </LocaleContext.Provider>
+  );
+}
+
+export function useLocale(): LocaleCtx {
+  return useContext(LocaleContext);
+}

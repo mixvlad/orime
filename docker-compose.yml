@@ -1,0 +1,18 @@
+services:
+  orime:
+    build: .
+    container_name: orime
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4321:4321"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "4321"
+      NOTES_ROOT: "/data/notes"
+      TZ: "${TZ:-UTC}"
+      GIT_USER_NAME: "${GIT_USER_NAME:-Orime Sync}"
+      GIT_USER_EMAIL: "${GIT_USER_EMAIL:-orime@localhost}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      TELEGRAM_ALLOWED_USER_ID: "${TELEGRAM_ALLOWED_USER_ID:-}"
+    volumes:
+      - ./notes:/data/notes
