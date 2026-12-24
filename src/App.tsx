@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
+  ExternalLink,
   FilePlus2,
   FileText,
   Folder,
@@ -22,6 +23,7 @@ import {
   Pencil,
   Plus,
   RefreshCw,
+  RotateCcw,
   Search,
   SlidersHorizontal,
   Smile,
@@ -155,6 +157,8 @@ function mergeNotionTree(nodes: TreeNode[], locale: "en" | "ru" = "en", isRoot =
   return out;
 }
 
+const IS_DEMO = import.meta.env.VITE_DEMO_MODE === "true";
+
 type ViewMode =
   | { kind: "note"; path: string }
   | { kind: "decisions-table" }
@@ -177,8 +181,39 @@ function notePathToUrl(notePath: string): string {
   );
 }
 
+function currentRoutePath(): string {
+  if (IS_DEMO) {
+    return window.location.hash.replace(/^#/, "").replace(/\/+$/, "");
+  }
+  return window.location.pathname.replace(/\/+$/, "");
+}
+
+function writeRoute(
+  state: unknown,
+  routePath: string,
+  historyMode: "push" | "replace" | "none"
+) {
+  if (historyMode === "none") return;
+  if (IS_DEMO) {
+    const targetHash = `#${routePath}`;
+    if (window.location.hash === targetHash) return;
+    if (historyMode === "push") {
+      window.history.pushState(state, "", targetHash);
+    } else {
+      window.history.replaceState(state, "", targetHash);
+    }
+    return;
+  }
+  if (window.location.pathname === routePath) return;
+  if (historyMode === "push") {
+    window.history.pushState(state, "", routePath);
+  } else {
+    window.history.replaceState(state, "", routePath);
+  }
+}
+
 function parseLocationView(): ViewMode | null {
-  const pathname = window.location.pathname.replace(/\/+$/, "");
+  const pathname = currentRoutePath();
   if (pathname === "/decisions") {
     return { kind: "decisions-table" };
   }
@@ -557,11 +592,7 @@ export function App() {
       }
 
       const targetUrl = notePathToUrl(loaded.path);
-      if (historyMode === "push" && window.location.pathname !== targetUrl) {
-        window.history.pushState({ kind: "note", path: loaded.path }, "", targetUrl);
-      } else if (historyMode === "replace" && window.location.pathname !== targetUrl) {
-        window.history.replaceState({ kind: "note", path: loaded.path }, "", targetUrl);
-      }
+      writeRoute({ kind: "note", path: loaded.path }, targetUrl, historyMode);
 
       try {
         localStorage.setItem(
@@ -582,11 +613,7 @@ export function App() {
     (historyMode: "push" | "replace" | "none" = "push") => {
       setView({ kind: "decisions-table" });
       setPageMenuOpen(false);
-      if (historyMode === "push" && window.location.pathname !== "/decisions") {
-        window.history.pushState({ kind: "decisions-table" }, "", "/decisions");
-      } else if (historyMode === "replace" && window.location.pathname !== "/decisions") {
-        window.history.replaceState({ kind: "decisions-table" }, "", "/decisions");
-      }
+      writeRoute({ kind: "decisions-table" }, "/decisions", historyMode);
       try {
         localStorage.setItem(
           "notes-last-view",
@@ -608,11 +635,7 @@ export function App() {
       setView({ kind: "tasks", mode });
       setPageMenuOpen(false);
       const targetUrl = tasksModeToUrl(mode);
-      if (historyMode === "push" && window.location.pathname !== targetUrl) {
-        window.history.pushState({ kind: "tasks", mode }, "", targetUrl);
-      } else if (historyMode === "replace" && window.location.pathname !== targetUrl) {
-        window.history.replaceState({ kind: "tasks", mode }, "", targetUrl);
-      }
+      writeRoute({ kind: "tasks", mode }, targetUrl, historyMode);
       try {
         localStorage.setItem(
           "notes-last-view",
@@ -673,6 +696,11 @@ export function App() {
         // ignore invalid localStorage
       }
 
+      if (IS_DEMO) {
+        openTasksView("today", "replace");
+        return;
+      }
+
       const preferred =
         flat.find((f) => f.path === "ToDo.md") ||
         flat.find((f) => !isArchivedPath(f.path));
@@ -699,11 +727,16 @@ export function App() {
       }
     };
     window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    if (IS_DEMO) window.addEventListener("hashchange", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      if (IS_DEMO) window.removeEventListener("hashchange", onPopState);
+    };
   }, [openNote, openDecisionsTable, openTasksView]);
 
   // Live SSE watcher for external edits by agents (Claude / Codex / Antigravity)
   useEffect(() => {
+    if (IS_DEMO) return;
     const es = new EventSource("/api/events");
     es.onmessage = (ev) => {
       try {
@@ -1136,6 +1169,21 @@ export function App() {
     }
   };
 
+  const handleResetDemo = useCallback(async () => {
+    if (!IS_DEMO) return;
+    const { resetDemoVault } = await import("./demo/demoApi");
+    resetDemoVault();
+    try {
+      localStorage.removeItem("notes-last-view");
+    } catch {
+      // ignore storage errors
+    }
+    await loadTree();
+    await loadTasks();
+    openTasksView("today", "replace");
+    showToast(t.demoResetToast);
+  }, [loadTree, loadTasks, openTasksView, showToast, t.demoResetToast]);
+
   const handleNotionImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -1517,7 +1565,7 @@ export function App() {
           <div className="sidebar-head">
             <div className="workspace-pill">
               <img
-                src="/favicon.svg"
+                src={`${import.meta.env.BASE_URL}favicon.svg`}
                 alt=""
                 className="workspace-logo"
                 width={20}
@@ -1696,6 +1744,32 @@ export function App() {
           >
             {renderMergedTree(sidebarTree)}
           </div>
+
+          {IS_DEMO && (
+            <div className="demo-bar">
+              <span className="demo-bar-label">{t.demoBadge}</span>
+              <div className="demo-bar-actions">
+                <button
+                  type="button"
+                  className="demo-bar-btn"
+                  onClick={handleResetDemo}
+                  title={t.demoResetTitle}
+                >
+                  <RotateCcw size={11} />
+                  <span>{t.demoReset}</span>
+                </button>
+                <a
+                  href="https://github.com/mixvlad/orime"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="demo-bar-btn"
+                >
+                  <span>{t.demoGithub}</span>
+                  <ExternalLink size={11} />
+                </a>
+              </div>
+            </div>
+          )}
 
           <div className="sidebar-footer">
             {git.enabled ? (

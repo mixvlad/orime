@@ -51,6 +51,11 @@ export const STRINGS = {
     gitDirtyTitle: (n: number) =>
       `${n} uncommitted file(s) in Git. Click to sync now (auto-sync runs every 2 min).`,
     gitCleanTitle: "All notes are synced with Git",
+    demoBadge: "Browser demo",
+    demoReset: "Reset",
+    demoResetTitle: "Reset demo notes to initial state",
+    demoResetToast: "Demo workspace reset",
+    demoGithub: "GitHub",
 
     // Breadcrumbs & topbar
     tasksCrumb: "Tasks",
@@ -314,6 +319,11 @@ export const STRINGS = {
     gitDirtyTitle: (n: number) =>
       `Несохранённых в Git файлов: ${n}. Нажми для коммита (автоснимок раз в 2 мин).`,
     gitCleanTitle: "Все заметки сохранены в Git",
+    demoBadge: "Демо в браузере",
+    demoReset: "Сбросить",
+    demoResetTitle: "Сбросить демо-заметки к исходному виду",
+    demoResetToast: "Демо-хранилище сброшено",
+    demoGithub: "GitHub",
 
     tasksCrumb: "Задачи",
     moveDoneBtn: (n: number) => `В Done (${n})`,

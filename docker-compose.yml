@@ -1,5 +1,6 @@
 services:
   orime:
+    image: ghcr.io/mixvlad/orime:latest
     build: .
     container_name: orime
     restart: unless-stopped

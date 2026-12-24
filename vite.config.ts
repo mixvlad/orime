@@ -15,8 +15,12 @@ function notesApiPlugin(): Plugin {
   };
 }
 
+const isDemoBuild = process.env.VITE_DEMO_MODE === "true";
+
 export default defineConfig({
-  plugins: [react(), notesApiPlugin()],
+  base: process.env.VITE_BASE || "/",
+  plugins: isDemoBuild ? [react()] : [react(), notesApiPlugin()],
+  build: isDemoBuild ? { outDir: "dist-demo" } : undefined,
   server: {
     port: 4321,
     host: "127.0.0.1",

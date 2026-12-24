@@ -10,11 +10,16 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#features">Features</a> •
-  <a href="#markdown-format">Markdown Format</a> •
-  <a href="#docker--self-hosting">Docker</a> •
+  <strong><a href="https://mixvlad.github.io/orime/">Try Live Demo →</a></strong> &nbsp;•&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;•&nbsp;
+  <a href="#features">Features</a> &nbsp;•&nbsp;
+  <a href="#markdown-format">Markdown Format</a> &nbsp;•&nbsp;
+  <a href="#docker--self-hosting">Docker</a> &nbsp;•&nbsp;
   <a href="#telegram-inbox-bot">Telegram Bot</a>
+</p>
+
+<p align="center">
+  <em>Interactive browser demo runs entirely in <code>localStorage</code> — no signup, no server required.</em>
 </p>
 
 ---
@@ -80,7 +85,22 @@ Orime adds only minimal inline tokens to standard Markdown checkboxes — files 
 
 ## Quick Start
 
-Requires **Node.js 22+**.
+### Option 1: Docker one-liner (recommended)
+
+Prebuilt multi-arch images (`linux/amd64` and `linux/arm64`) are published to GitHub Container Registry:
+
+```bash
+docker run -d \
+  --name orime \
+  -p 127.0.0.1:4321:4321 \
+  -v ~/Notes:/data/notes \
+  -e TZ="$(readlink /etc/localtime 2>/dev/null | sed 's|.*/zoneinfo/||' || echo UTC)" \
+  ghcr.io/mixvlad/orime:latest
+```
+
+Open **http://127.0.0.1:4321**.
+
+### Option 2: Run locally with Node.js 22+
 
 ```bash
 git clone https://github.com/mixvlad/orime.git
@@ -101,11 +121,13 @@ NOTES_ROOT=~/Notes npm run dev
 
 ## Docker & Self-Hosting
 
+Using Docker Compose (pulls `ghcr.io/mixvlad/orime:latest`, or pass `--build` to build locally):
+
 ```bash
 cp .env.example .env
 # Edit .env as needed (timezone, optional Telegram bot, Git identity)
 mkdir -p notes
-docker compose up -d --build
+docker compose up -d
 ```
 
 Orime listens on `127.0.0.1:4321` by default and mounts `./notes` to `/data/notes`.

@@ -440,7 +440,7 @@ export function mutateTaskInFile(notesRoot, safeResolve, payload) {
     throw new Error(`Unknown action: ${action}`);
   }
 
-  fm.updated = moscowIsoDate();
+  fm.updated = localIsoDate();
   const nextBody = lines.join("\n").replace(/\n*$/, "\n");
   const fullBody = hadLeadingNewlines ? hadLeadingNewlines + nextBody : nextBody;
   const out = Object.keys(fm).length > 0 ? matter.stringify(fullBody, fm) : nextBody;
