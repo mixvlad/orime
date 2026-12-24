@@ -25,11 +25,7 @@
 ---
 
 <p align="center">
-  <img src="docs/today-light.png" alt="Orime Today view (Light)" width="100%" />
-</p>
-
-<p align="center">
-  <img src="docs/editor-dark.png" alt="Orime BlockNote editor (Dark)" width="100%" />
+  <img src="docs/demo.gif" alt="Orime live walkthrough: Today, inline task card, Quick Entry, Quick Find, BlockNote, Dark Mode" width="100%" />
 </p>
 
 ## Why Orime?
@@ -41,6 +37,25 @@ Most note apps trap your writing inside a proprietary cloud database, while most
 - **Your files stay plain Markdown + YAML frontmatter.** Open the same folder in VS Code, Obsidian, Vim, or let AI agents (Claude Code, Codex, Cursor) read and edit your notes directly — external changes reload live via SSE.
 - **No database, no sync vendor.** Versioning and multi-device sync run on standard Git (`commit + pull --rebase + push`).
 - **One UI for both notes and daily execution.** Write long-form docs with drag handles, slash commands, and inline screenshots, while every `- [ ]` checkbox across active files feeds into **Today**, **Upcoming**, and **All Tasks**.
+
+### Live sync with AI coding agents & external editors
+
+<p align="center">
+  <img src="docs/demo-ai-sync.gif" alt="Claude Code editing ToDo.md on disk while Orime updates Today live via SSE" width="100%" />
+</p>
+
+<details>
+<summary>More screenshots (Today Light, Editor Dark)</summary>
+
+<p align="center">
+  <img src="docs/today-light.png" alt="Orime Today view (Light)" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/editor-dark.png" alt="Orime BlockNote editor (Dark)" width="100%" />
+</p>
+
+</details>
 
 ## Features
 
