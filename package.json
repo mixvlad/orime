@@ -3,7 +3,7 @@
   "description": "Local-first Markdown notes & tasks over plain .md files with block editing and Git sync",
   "license": "MIT",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite --port 4321 --host 127.0.0.1",
