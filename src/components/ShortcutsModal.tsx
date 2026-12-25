@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { useLocale } from "../i18n";
+import { ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
 
 interface ShortcutsModalProps {
   onClose: () => void;
@@ -24,14 +25,9 @@ export function ShortcutsModal({ onClose }: ShortcutsModalProps) {
       >
         <div className="shortcuts-head">
           <h2>{t.shortcutsTitle}</h2>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onClose}
-            aria-label={t.close}
-          >
-            <X size={15} />
-          </button>
+          <IconButton size="sm" tooltip={t.close} shortcut="Esc" onClick={onClose}>
+            <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+          </IconButton>
         </div>
         <div className="shortcuts-list">
           {t.shortcutsList.map((s) => (

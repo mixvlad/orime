@@ -1,4 +1,39 @@
 :root {
+  /* ── Orime Design System Tokens ── */
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-base: 14px;
+  --text-doc: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-title: 34px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+
+  /* Palette (Light Paper) */
   --bg-canvas: #ffffff;
   --bg-sidebar: #f8f8f7;
   --bg-hover: rgba(55, 53, 47, 0.055);
@@ -8,6 +43,9 @@
   --ink-muted: rgba(55, 53, 47, 0.62);
   --ink-faint: rgba(55, 53, 47, 0.4);
   --accent: #2383e2;
+  --tooltip-bg: #1e1d1a;
+  --tooltip-ink: #f8f8f6;
+  --tooltip-kbd-bg: rgba(255, 255, 255, 0.14);
   --amber-bg: #fbf3db;
   --amber-ink: #8a5300;
   --green-bg: #edf3ec;
@@ -16,9 +54,6 @@
   --modal-bg: #ffffff;
   --code-bg: rgba(135, 131, 120, 0.14);
   --code-ink: #eb5757;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --inbox-tint: #2383e2;
   --todo-tint: #d9822b;
   --today-tint: #e09f1f;
@@ -42,6 +77,9 @@
   --ink-muted: rgba(255, 255, 255, 0.56);
   --ink-faint: rgba(255, 255, 255, 0.35);
   --accent: #529cca;
+  --tooltip-bg: #2c2b29;
+  --tooltip-ink: rgba(255, 255, 255, 0.92);
+  --tooltip-kbd-bg: rgba(255, 255, 255, 0.12);
   --amber-bg: rgba(217, 130, 43, 0.22);
   --amber-ink: #f3b868;
   --green-bg: rgba(61, 154, 80, 0.22);
@@ -78,8 +116,51 @@ body,
   background: var(--bg-canvas);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Unified Tooltips (Mantine Tooltip + Tooltip.Group) ── */
+.orime-tooltip {
+  background: var(--tooltip-bg) !important;
+  color: var(--tooltip-ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  padding: 5px 8px !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  max-width: 260px;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.orime-tooltip-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.orime-tooltip-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 4px;
+  border-radius: var(--radius-xs);
+  background: var(--tooltip-kbd-bg);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.icon-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 
 /* ── App Shell ── */
@@ -154,22 +235,41 @@ body,
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
   border: none;
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease, transform 140ms var(--ease-out);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform 140ms var(--ease-out);
+}
+
+.icon-btn-sm {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-btn-md {
+  width: 28px;
+  height: 28px;
 }
 
 .icon-btn:active {
   transform: scale(0.95);
 }
 
-.icon-btn:hover,
-.icon-btn.active {
-  background: var(--bg-hover);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover,
+  .icon-btn.active {
+    background: var(--bg-hover);
+    color: var(--ink);
+  }
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 /* ── Topbar Page Menu (•••) ── */
@@ -882,7 +982,7 @@ body,
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 36px 48px 140px;
+  padding: 32px 56px 120px;
 }
 
 .doc-inner {
@@ -1072,38 +1172,98 @@ body,
   transition: background 900ms ease;
 }
 
-/* ── BlockNote Notion-grade polish ── */
+/* ── BlockNote calm typography & aligned side-menu ── */
 .bn-wrapper {
-  margin-left: -54px;
+  margin-left: -42px;
 }
 
 .bn-container .bn-editor {
   background: transparent !important;
   font-family: var(--font-sans) !important;
   color: var(--ink) !important;
-  font-size: 15.5px !important;
-  line-height: 1.62 !important;
-  padding-inline: 54px !important;
+  font-size: var(--text-doc) !important;
+  line-height: 1.58 !important;
+  padding-inline: 42px !important;
+}
+
+.bn-container .bn-block-outer {
+  line-height: 1.58;
+}
+
+/* Keep BlockNote side-menu (+ and ⠿) compact, crisp, and never clipped off-left */
+.bn-mantine .bn-side-menu {
+  height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 1px !important;
+  padding-right: 4px;
+}
+
+.bn-mantine .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item),
+.bn-mantine .bn-side-menu > [draggable="true"] {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  border-radius: var(--radius-xs) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--ink-faint) !important;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.bn-mantine .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item):hover {
+  background: var(--bg-hover) !important;
+  color: var(--ink-muted) !important;
+}
+
+.bn-mantine .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item) svg {
+  width: 15px !important;
+  height: 15px !important;
+  color: inherit !important;
+}
+
+/* Reset browser default heading margins & unify vertical rhythm */
+.bn-container [data-content-type="heading"] :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  font-size: inherit !important;
 }
 
 .bn-container [data-content-type="heading"][data-level="1"] {
-  font-size: 1.65em !important;
+  font-size: 24px !important;
+  line-height: 1.25 !important;
   font-weight: 700 !important;
-  letter-spacing: -0.02em;
-  margin-top: 1.1em;
+  letter-spacing: -0.024em;
+  padding-top: 20px !important;
+  padding-bottom: 4px !important;
+  margin: 0 !important;
 }
 
 .bn-container [data-content-type="heading"][data-level="2"] {
-  font-size: 1.32em !important;
+  font-size: 19.5px !important;
+  line-height: 1.28 !important;
   font-weight: 600 !important;
-  letter-spacing: -0.015em;
-  margin-top: 0.9em;
+  letter-spacing: -0.018em;
+  padding-top: 16px !important;
+  padding-bottom: 2px !important;
+  margin: 0 !important;
 }
 
 .bn-container [data-content-type="heading"][data-level="3"] {
-  font-size: 1.12em !important;
+  font-size: 16.5px !important;
+  line-height: 1.32 !important;
   font-weight: 600 !important;
-  margin-top: 0.7em;
+  letter-spacing: -0.012em;
+  padding-top: 12px !important;
+  padding-bottom: 2px !important;
+  margin: 0 !important;
+}
+
+.bn-container .bn-block-outer:first-child > .bn-block > .bn-block-content[data-content-type="heading"] {
+  padding-top: 4px !important;
 }
 
 .bn-container .bn-block-content[data-content-type="checkListItem"] > div:has(> input[type="checkbox"]) {
@@ -2953,10 +3113,18 @@ body,
 }
 
 .lang-btn {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.03em;
-  width: 28px !important;
+  width: 28px;
   color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-count,
+.nav-badge,
+.tv-deadline-pill,
+.tv-meta-chip {
+  font-variant-numeric: tabular-nums;
 }

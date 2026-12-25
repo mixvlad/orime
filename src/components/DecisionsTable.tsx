@@ -3,6 +3,7 @@ import { CheckCircle2, Clock } from "lucide-react";
 import type { TreeNode } from "../api";
 import { useLocale } from "../i18n";
 import { isDecisionPath } from "../utils/paths";
+import { AppTooltip, ICON_SIZE, ICON_STROKE } from "./ui";
 
 interface DecisionsTableProps {
   files: TreeNode[];
@@ -109,15 +110,20 @@ export function DecisionsTable({
                     )}
                   </td>
                   <td>
-                    <button
-                      type="button"
-                      className={`status-pill ${isDone ? "done" : "open"}`}
-                      onClick={() => onToggleStatus(file.path, status)}
-                      title={t.toggleStatusTitle}
-                    >
-                      {isDone ? <CheckCircle2 size={13} /> : <Clock size={13} />}
-                      <span>{isDone ? t.decisionStatusDone : t.decisionStatusOpen}</span>
-                    </button>
+                    <AppTooltip label={t.toggleStatusTitle}>
+                      <button
+                        type="button"
+                        className={`status-pill ${isDone ? "done" : "open"}`}
+                        onClick={() => onToggleStatus(file.path, status)}
+                      >
+                        {isDone ? (
+                          <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                        ) : (
+                          <Clock size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                        )}
+                        <span>{isDone ? t.decisionStatusDone : t.decisionStatusOpen}</span>
+                      </button>
+                    </AppTooltip>
                   </td>
                   <td>
                     {fm.pr ? (

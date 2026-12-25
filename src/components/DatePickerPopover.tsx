@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { useLocale } from "../i18n";
+import { ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
 import {
   addDaysIso,
   isoToUtcDate,
@@ -128,14 +129,9 @@ export function DatePickerPopover({
     >
       <div className="dp-head">
         <span>{mode === "when" ? t.whenStartHead : t.deadlineHead}</span>
-        <button
-          type="button"
-          className="dp-close-btn"
-          onClick={onClose}
-          aria-label={t.close}
-        >
-          <X size={13} />
-        </button>
+        <IconButton size="sm" tooltip={t.close} shortcut="Esc" onClick={onClose}>
+          <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+        </IconButton>
       </div>
 
       <div className="dp-input-wrap">
@@ -178,7 +174,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Star size={14} className="dp-ico today" />
+            <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico today" />
             <span>{t.today}</span>
           </button>
           <button
@@ -189,7 +185,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Moon size={14} className="dp-ico evening" />
+            <Moon size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico evening" />
             <span>{t.evening}</span>
           </button>
           <button
@@ -200,7 +196,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Sun size={14} className="dp-ico muted" />
+            <Sun size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
             <span>{t.tomorrow}</span>
           </button>
           <button
@@ -211,7 +207,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Calendar size={14} className="dp-ico muted" />
+            <Calendar size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
             <span>{t.nextWeek}</span>
           </button>
           <button
@@ -222,7 +218,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Archive size={14} className="dp-ico muted" />
+            <Archive size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
             <span>{t.somedayTab}</span>
           </button>
         </div>
@@ -236,7 +232,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={14} className="dp-ico deadline" />
+            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico deadline" />
             <span>{t.today}</span>
           </button>
           <button
@@ -247,7 +243,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={14} className="dp-ico muted" />
+            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
             <span>{t.tomorrow}</span>
           </button>
           <button
@@ -258,7 +254,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={14} className="dp-ico muted" />
+            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
             <span>{t.endOfWeek}</span>
           </button>
           <button
@@ -269,7 +265,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={14} className="dp-ico muted" />
+            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
             <span>{t.nextWeek}</span>
           </button>
         </div>

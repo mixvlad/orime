@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MantineProvider } from "@mantine/core";
+import { MantineProvider, Tooltip } from "@mantine/core";
 import {
   BookCheck,
   Calendar,
@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Clock,
   ExternalLink,
+  FileDown,
   FilePlus2,
   FileText,
   Folder,
@@ -31,7 +32,6 @@ import {
   Sun,
   Table2,
   Trash2,
-  Upload,
 } from "lucide-react";
 import {
   archiveDoneTasks,
@@ -63,6 +63,7 @@ import { QuickEntryModal } from "./components/QuickEntryModal";
 import { QuickFindModal } from "./components/QuickFindModal";
 import { ShortcutsModal } from "./components/ShortcutsModal";
 import { TasksView, type TasksViewMode } from "./components/TasksView";
+import { AppTooltip, ICON_SIZE, ICON_STROKE, IconButton } from "./components/ui";
 import { useLocale } from "./i18n";
 import { todayIsoLocal } from "./utils/dateParser";
 import { isArchivedPath, isDecisionPath, isDonePath } from "./utils/paths";
@@ -1305,27 +1306,37 @@ export function App() {
                 }
               }}
             >
-              <span
-                className="tree-chevron"
-                title={isOpen ? t.collapseSub : t.expandSub}
-                onClick={(ev) => {
-                  ev.stopPropagation();
-                  setExpanded((e) => ({ ...e, [folderPath]: !e[folderPath] }));
-                }}
-              >
-                {isOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </span>
-              <span
-                className="tree-icon-btn"
-                title={t.changeIcon}
-                onClick={(ev) => openEmojiPicker(ev, "file", filePath, icon)}
-              >
-                {icon ? (
-                  icon
-                ) : (
-                  <FileText size={14} style={{ flexShrink: 0, opacity: 0.65 }} />
-                )}
-              </span>
+              <AppTooltip label={isOpen ? t.collapseSub : t.expandSub} position="right">
+                <span
+                  className="tree-chevron"
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    setExpanded((e) => ({ ...e, [folderPath]: !e[folderPath] }));
+                  }}
+                >
+                  {isOpen ? (
+                    <ChevronDown size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  ) : (
+                    <ChevronRight size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  )}
+                </span>
+              </AppTooltip>
+              <AppTooltip label={t.changeIcon} position="right">
+                <span
+                  className="tree-icon-btn"
+                  onClick={(ev) => openEmojiPicker(ev, "file", filePath, icon)}
+                >
+                  {icon ? (
+                    icon
+                  ) : (
+                    <FileText
+                      size={ICON_SIZE.sm}
+                      strokeWidth={ICON_STROKE}
+                      style={{ flexShrink: 0, opacity: 0.68 }}
+                    />
+                  )}
+                </span>
+              </AppTooltip>
               <span className="tree-row-label">{node.name}</span>
               {showPie && (
                 <ProgressPie
@@ -1336,21 +1347,23 @@ export function App() {
                 />
               )}
               {status && (
-                <span
-                  className={`tree-dot ${isDecidedStatus(status) ? "done" : "open"}`}
-                  title={status}
-                />
+                <AppTooltip label={status}>
+                  <span
+                    className={`tree-dot ${isDecidedStatus(status) ? "done" : "open"}`}
+                  />
+                </AppTooltip>
               )}
-              <span
-                className="tree-folder-add"
-                title={t.createSubpageIn(node.name)}
-                onClick={(ev) => {
-                  ev.stopPropagation();
-                  handleCreateNote(folderPath);
-                }}
-              >
-                <Plus size={13} />
-              </span>
+              <AppTooltip label={t.createSubpageIn(node.name)}>
+                <span
+                  className="tree-folder-add"
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    handleCreateNote(folderPath);
+                  }}
+                >
+                  <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                </span>
+              </AppTooltip>
             </div>
             {isOpen && node.children && renderMergedTree(node.children, depth + 1)}
           </div>
@@ -1409,52 +1422,60 @@ export function App() {
               }}
             >
               <span className="tree-chevron">
-                {isOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              </span>
-              <span
-                className="tree-icon-btn"
-                title={t.changeFolderIcon}
-                onClick={(ev) => openEmojiPicker(ev, "folder", folderPath, icon)}
-              >
-                {icon ? (
-                  icon
-                ) : isOpen ? (
-                  <FolderOpen size={14} />
+                {isOpen ? (
+                  <ChevronDown size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                 ) : (
-                  <Folder size={14} />
+                  <ChevronRight size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                 )}
               </span>
+              <AppTooltip label={t.changeFolderIcon} position="right">
+                <span
+                  className="tree-icon-btn"
+                  onClick={(ev) => openEmojiPicker(ev, "folder", folderPath, icon)}
+                >
+                  {icon ? (
+                    icon
+                  ) : isOpen ? (
+                    <FolderOpen size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  ) : (
+                    <Folder size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  )}
+                </span>
+              </AppTooltip>
               <span className="tree-row-label">{node.name}</span>
-              <span
-                className="tree-folder-add"
-                title={t.createNoteIn(node.name)}
-                onClick={(ev) => {
-                  ev.stopPropagation();
-                  handleCreateNote(folderPath);
-                }}
-              >
-                <Plus size={13} />
-              </span>
-              <span
-                className="tree-folder-add"
-                title={t.renameFolder}
-                onClick={(ev) => {
-                  ev.stopPropagation();
-                  handleRenameFolder(folderPath, node.name);
-                }}
-              >
-                <Pencil size={12} />
-              </span>
-              <span
-                className="tree-folder-add"
-                title={t.deleteFolder}
-                onClick={(ev) => {
-                  ev.stopPropagation();
-                  handleDeleteFolder(folderPath, node.name);
-                }}
-              >
-                <Trash2 size={12} />
-              </span>
+              <AppTooltip label={t.createNoteIn(node.name)}>
+                <span
+                  className="tree-folder-add"
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    handleCreateNote(folderPath);
+                  }}
+                >
+                  <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                </span>
+              </AppTooltip>
+              <AppTooltip label={t.renameFolder}>
+                <span
+                  className="tree-folder-add"
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    handleRenameFolder(folderPath, node.name);
+                  }}
+                >
+                  <Pencil size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                </span>
+              </AppTooltip>
+              <AppTooltip label={t.deleteFolder}>
+                <span
+                  className="tree-folder-add"
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    handleDeleteFolder(folderPath, node.name);
+                  }}
+                >
+                  <Trash2 size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                </span>
+              </AppTooltip>
             </div>
             {isOpen && node.children && renderMergedTree(node.children, depth + 1)}
           </div>
@@ -1496,17 +1517,22 @@ export function App() {
           }}
         >
           <span className="tree-chevron-spacer" />
-          <span
-            className="tree-icon-btn"
-            title={t.changeIcon}
-            onClick={(ev) => openEmojiPicker(ev, "file", filePath, icon)}
-          >
-            {icon ? (
-              icon
-            ) : (
-              <FileText size={14} style={{ flexShrink: 0, opacity: 0.65 }} />
-            )}
-          </span>
+          <AppTooltip label={t.changeIcon} position="right">
+            <span
+              className="tree-icon-btn"
+              onClick={(ev) => openEmojiPicker(ev, "file", filePath, icon)}
+            >
+              {icon ? (
+                icon
+              ) : (
+                <FileText
+                  size={ICON_SIZE.sm}
+                  strokeWidth={ICON_STROKE}
+                  style={{ flexShrink: 0, opacity: 0.68 }}
+                />
+              )}
+            </span>
+          </AppTooltip>
           <span className="tree-row-label">{node.name}</span>
           {showPie && (
             <ProgressPie
@@ -1517,10 +1543,11 @@ export function App() {
             />
           )}
           {status && (
-            <span
-              className={`tree-dot ${isDecidedStatus(status) ? "done" : "open"}`}
-              title={status}
-            />
+            <AppTooltip label={status}>
+              <span
+                className={`tree-dot ${isDecidedStatus(status) ? "done" : "open"}`}
+              />
+            </AppTooltip>
           )}
         </div>
       );
@@ -1553,6 +1580,7 @@ export function App() {
 
   return (
     <MantineProvider forceColorScheme={colorScheme}>
+      <Tooltip.Group openDelay={320} closeDelay={80}>
       <div className="app-shell">
         {sidebarOpen && (
           <div
@@ -1573,25 +1601,25 @@ export function App() {
               />
               <span>{t.brand}</span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-              <button
-                type="button"
-                className="icon-btn"
+            <div className="icon-btn-group">
+              <IconButton
+                size="md"
+                tooltip={t.quickEntry}
+                shortcut="⌘⇧E"
+                tooltipPosition="bottom"
                 onClick={() => setQuickEntryOpen(true)}
-                title={t.quickEntryTitle}
-                aria-label={t.quickEntry}
               >
-                <Plus size={16} />
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
+                <Plus size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+              </IconButton>
+              <IconButton
+                size="md"
+                tooltip={t.hideSidebar}
+                shortcut="⌘\"
+                tooltipPosition="bottom"
                 onClick={() => setSidebarOpen(false)}
-                title={t.hideSidebar}
-                aria-label={t.hideSidebar}
               >
-                <PanelLeft size={16} />
-              </button>
+                <PanelLeft size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+              </IconButton>
             </div>
           </div>
 
@@ -1601,7 +1629,7 @@ export function App() {
               className="nav-action nav-search-btn"
               onClick={() => setSearchOpen(true)}
             >
-              <Search size={14} />
+              <Search size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               <span>{t.search}</span>
               <span className="nav-kbd">⌘K</span>
             </button>
@@ -1614,7 +1642,7 @@ export function App() {
                 }`}
                 onClick={() => openNote("Inbox.md")}
               >
-                <Inbox size={15} className="pin-icon inbox" />
+                <Inbox size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon inbox" />
                 <span>{t.inbox}</span>
                 {inboxCount > 0 && (
                   <span className="nav-badge inbox">{inboxCount}</span>
@@ -1628,7 +1656,7 @@ export function App() {
                 }`}
                 onClick={() => openTasksView("today", "push")}
               >
-                <Star size={15} className="pin-icon today" />
+                <Star size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon today" />
                 <span>{t.today}</span>
                 {todayCount > 0 && (
                   <span className="nav-count">{todayCount}</span>
@@ -1642,7 +1670,7 @@ export function App() {
                 }`}
                 onClick={() => openTasksView("upcoming", "push")}
               >
-                <Calendar size={15} className="pin-icon upcoming" />
+                <Calendar size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon upcoming" />
                 <span>{t.upcoming}</span>
                 {upcomingCount > 0 && (
                   <span className="nav-count">{upcomingCount}</span>
@@ -1656,7 +1684,7 @@ export function App() {
                 }`}
                 onClick={() => openTasksView("all", "push")}
               >
-                <Layers size={15} className="pin-icon all" />
+                <Layers size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon all" />
                 <span>{t.allTasks}</span>
                 {allActiveTasksCount > 0 && (
                   <span className="nav-count">{allActiveTasksCount}</span>
@@ -1669,7 +1697,7 @@ export function App() {
                   className={`nav-action ${view.kind === "decisions-table" ? "active" : ""}`}
                   onClick={() => openDecisionsTable("push")}
                 >
-                  <Table2 size={15} className="pin-icon decisions" />
+                  <Table2 size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon decisions" />
                   <span>{t.decisions}</span>
                   {openDecisionsCount > 0 && (
                     <span className="nav-badge">{openDecisionsCount}</span>
@@ -1685,7 +1713,7 @@ export function App() {
                   }`}
                   onClick={() => openNote(latestDoneFile.path)}
                 >
-                  <BookCheck size={15} className="pin-icon logbook" />
+                  <BookCheck size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon logbook" />
                   <span>{t.logbook}</span>
                   {doneMonthCount > 0 && (
                     <span className="nav-count">{doneMonthCount}</span>
@@ -1697,27 +1725,21 @@ export function App() {
 
           <div className="sidebar-section-head">
             <span className="sidebar-section-label">{t.sections}</span>
-            <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-              <button
-                type="button"
-                className="icon-btn"
-                style={{ width: 22, height: 22 }}
+            <div className="icon-btn-group">
+              <IconButton
+                size="sm"
+                tooltip={t.newPage}
                 onClick={() => handleCreateNote("")}
-                title={t.newPage}
-                aria-label={t.newPage}
               >
-                <FilePlus2 size={13} />
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
-                style={{ width: 22, height: 22 }}
+                <FilePlus2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              </IconButton>
+              <IconButton
+                size="sm"
+                tooltip={t.newFolder}
                 onClick={() => handleCreateFolder("")}
-                title={t.newFolder}
-                aria-label={t.newFolder}
               >
-                <FolderPlus size={14} />
-              </button>
+                <FolderPlus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              </IconButton>
             </div>
           </div>
 
@@ -1749,15 +1771,16 @@ export function App() {
             <div className="demo-bar">
               <span className="demo-bar-label">{t.demoBadge}</span>
               <div className="demo-bar-actions">
-                <button
-                  type="button"
-                  className="demo-bar-btn"
-                  onClick={handleResetDemo}
-                  title={t.demoResetTitle}
-                >
-                  <RotateCcw size={11} />
-                  <span>{t.demoReset}</span>
-                </button>
+                <AppTooltip label={t.demoResetTitle}>
+                  <button
+                    type="button"
+                    className="demo-bar-btn"
+                    onClick={handleResetDemo}
+                  >
+                    <RotateCcw size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    <span>{t.demoReset}</span>
+                  </button>
+                </AppTooltip>
                 <a
                   href="https://github.com/mixvlad/orime"
                   target="_blank"
@@ -1765,7 +1788,7 @@ export function App() {
                   className="demo-bar-btn"
                 >
                   <span>{t.demoGithub}</span>
-                  <ExternalLink size={11} />
+                  <ExternalLink size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
                 </a>
               </div>
             </div>
@@ -1773,26 +1796,27 @@ export function App() {
 
           <div className="sidebar-footer">
             {git.enabled ? (
-              <button
-                type="button"
-                className={`footer-chip ${git.dirty > 0 ? "dirty" : "clean"}`}
-                onClick={handleGitCommit}
-                title={
-                  git.dirty > 0
-                    ? t.gitDirtyTitle(git.dirty)
-                    : t.gitCleanTitle
+              <AppTooltip
+                label={
+                  git.dirty > 0 ? t.gitDirtyTitle(git.dirty) : t.gitCleanTitle
                 }
               >
-                <GitBranch size={13} />
-                <span>{git.dirty > 0 ? `Git · ${git.dirty}` : "Git ✓"}</span>
-              </button>
+                <button
+                  type="button"
+                  className={`footer-chip ${git.dirty > 0 ? "dirty" : "clean"}`}
+                  onClick={handleGitCommit}
+                >
+                  <GitBranch size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <span>{git.dirty > 0 ? `Git · ${git.dirty}` : "Git ✓"}</span>
+                </button>
+              </AppTooltip>
             ) : (
               <span style={{ fontSize: 11.5, color: "var(--ink-faint)" }}>
                 {t.localFolder}
               </span>
             )}
 
-            <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <div className="icon-btn-group">
               <input
                 ref={notionFileInputRef}
                 type="file"
@@ -1800,44 +1824,43 @@ export function App() {
                 style={{ display: "none" }}
                 onChange={handleNotionImportFile}
               />
-              <button
-                type="button"
-                className="icon-btn lang-btn"
+              <IconButton
+                size="md"
+                className="lang-btn"
+                tooltip={t.toggleLocale}
                 onClick={() => setLocale(locale === "en" ? "ru" : "en")}
-                title={t.toggleLocale}
-                aria-label={t.toggleLocale}
               >
                 {locale.toUpperCase()}
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
+              </IconButton>
+              <IconButton
+                size="md"
+                tooltip={t.shortcuts}
                 onClick={() => setShortcutsOpen(true)}
-                title={t.shortcuts}
-                aria-label={t.shortcuts}
               >
-                <HelpCircle size={14} />
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={() => notionFileInputRef.current?.click()}
-                title={t.importNotion}
+                <HelpCircle size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+              </IconButton>
+              <IconButton
+                size="md"
+                tooltip={t.importNotion}
                 aria-label={t.importNotionAria}
+                onClick={() => notionFileInputRef.current?.click()}
               >
-                <Upload size={14} />
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
+                <FileDown size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+              </IconButton>
+              <IconButton
+                size="md"
+                tooltip={t.toggleTheme}
+                aria-label={t.toggleThemeAria}
                 onClick={() =>
                   setColorScheme((s) => (s === "light" ? "dark" : "light"))
                 }
-                title={t.toggleTheme}
-                aria-label={t.toggleThemeAria}
               >
-                {colorScheme === "light" ? <Moon size={14} /> : <Sun size={14} />}
-              </button>
+                {colorScheme === "light" ? (
+                  <Moon size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                ) : (
+                  <Sun size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                )}
+              </IconButton>
             </div>
           </div>
         </aside>
@@ -1846,14 +1869,15 @@ export function App() {
           <header className="topbar">
             <div className="topbar-left">
               {!sidebarOpen && (
-                <button
-                  type="button"
-                  className="icon-btn"
+                <IconButton
+                  size="md"
+                  tooltip={t.showSidebar}
+                  shortcut="⌘\"
+                  tooltipPosition="bottom"
                   onClick={() => setSidebarOpen(true)}
-                  title={t.showSidebar}
                 >
-                  <PanelLeft size={16} />
-                </button>
+                  <PanelLeft size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                </IconButton>
               )}
               <div className="breadcrumbs">
                 {view.kind === "decisions-table" ? (
@@ -1886,30 +1910,36 @@ export function App() {
             </div>
 
             <div className="topbar-right">
-              <button
-                type="button"
-                className="topbar-btn qe-topbar-btn"
-                onClick={() => setQuickEntryOpen(true)}
-                title={t.quickEntryTitle}
-              >
-                <Plus size={14} />
-                <span>{t.quickEntryShort}</span>
-              </button>
+              <AppTooltip label={t.quickEntry} shortcut="⌘⇧E" position="bottom">
+                <button
+                  type="button"
+                  className="topbar-btn qe-topbar-btn"
+                  onClick={() => setQuickEntryOpen(true)}
+                >
+                  <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <span>{t.quickEntryShort}</span>
+                </button>
+              </AppTooltip>
               {view.kind === "note" && note && (
                 <>
                   {checkedCount > 0 && !isDonePath(note.path) && (
-                    <button
-                      type="button"
-                      className="archive-done-btn"
-                      disabled={archivingDone}
-                      onClick={handleArchiveDone}
-                      title={t.moveDoneTitle(checkedCount)}
+                    <AppTooltip
+                      label={t.moveDoneTitle(checkedCount).replace(/\s*\(⌘⇧L\)/, "")}
+                      shortcut="⌘⇧L"
+                      position="bottom"
                     >
-                      <CheckCircle2 size={13} />
-                      <span>
-                        {archivingDone ? t.movingDone : t.moveDoneBtn(checkedCount)}
-                      </span>
-                    </button>
+                      <button
+                        type="button"
+                        className="archive-done-btn"
+                        disabled={archivingDone}
+                        onClick={handleArchiveDone}
+                      >
+                        <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                        <span>
+                          {archivingDone ? t.movingDone : t.moveDoneBtn(checkedCount)}
+                        </span>
+                      </button>
+                    </AppTooltip>
                   )}
                   {externalChanged && (
                     <button
@@ -1917,7 +1947,7 @@ export function App() {
                       className="external-banner"
                       onClick={() => openNote(note.path)}
                     >
-                      <RefreshCw size={12} />
+                      <RefreshCw size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
                       <span>{t.externalReload}</span>
                     </button>
                   )}
@@ -1931,16 +1961,16 @@ export function App() {
                           : ""}
                   </span>
                   <div className="page-menu-wrap" ref={pageMenuRef}>
-                    <button
-                      type="button"
-                      className={`icon-btn ${pageMenuOpen ? "active" : ""}`}
-                      onClick={() => setPageMenuOpen((v) => !v)}
-                      title={t.pageActions}
-                      aria-label={t.pageActions}
+                    <IconButton
+                      size="md"
+                      active={pageMenuOpen}
+                      tooltip={t.pageActions}
+                      tooltipPosition="bottom"
                       aria-expanded={pageMenuOpen}
+                      onClick={() => setPageMenuOpen((v) => !v)}
                     >
-                      <MoreHorizontal size={16} />
-                    </button>
+                      <MoreHorizontal size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                    </IconButton>
                     {pageMenuOpen && (
                       <div className="page-menu" role="menu">
                         <button
@@ -1952,7 +1982,7 @@ export function App() {
                             handleAddProperty();
                           }}
                         >
-                          <Plus size={14} />
+                          <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                           <span>{t.addProperty}</span>
                         </button>
                         {hasTechnicalProps && (
@@ -1965,7 +1995,7 @@ export function App() {
                               setPageMenuOpen(false);
                             }}
                           >
-                            <SlidersHorizontal size={14} />
+                            <SlidersHorizontal size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                             <span>
                               {showAllProps ? t.hideMetaProps : t.showMetaProps}
                             </span>
@@ -1981,7 +2011,7 @@ export function App() {
                             handleDeleteCurrent();
                           }}
                         >
-                          <Trash2 size={14} />
+                          <Trash2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                           <span>{t.deletePage}</span>
                         </button>
                         {hasTechnicalProps && (
@@ -2032,21 +2062,22 @@ export function App() {
               <div className="doc-inner">
                 {note.frontmatter?.icon ? (
                   <div className="doc-title-row">
-                    <button
-                      type="button"
-                      className="doc-emoji-btn"
-                      title={t.changeOrRemoveIcon}
-                      onClick={(ev) =>
-                        openEmojiPicker(
-                          ev,
-                          "file",
-                          note.path,
-                          String(note.frontmatter.icon)
-                        )
-                      }
-                    >
-                      {String(note.frontmatter.icon)}
-                    </button>
+                    <AppTooltip label={t.changeOrRemoveIcon}>
+                      <button
+                        type="button"
+                        className="doc-emoji-btn"
+                        onClick={(ev) =>
+                          openEmojiPicker(
+                            ev,
+                            "file",
+                            note.path,
+                            String(note.frontmatter.icon)
+                          )
+                        }
+                      >
+                        {String(note.frontmatter.icon)}
+                      </button>
+                    </AppTooltip>
                     <input
                       className="doc-title-input"
                       value={titleDraft}
@@ -2070,7 +2101,7 @@ export function App() {
                           openEmojiPicker(ev, "file", note.path, "")
                         }
                       >
-                        <Smile size={13} />
+                        <Smile size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                         <span>{t.addIcon}</span>
                       </button>
                     </div>
@@ -2119,19 +2150,20 @@ export function App() {
                           <div className="prop-key">{t.propLabels[k] || k}</div>
                           <div className="prop-val">
                             {isStatus ? (
-                              <button
-                                type="button"
-                                className={`status-pill ${isDone ? "done" : "open"}`}
-                                onClick={handleToggleCurrentStatus}
-                                title={t.toggleStatusTitle}
-                              >
-                                {isDone ? (
-                                  <CheckCircle2 size={13} />
-                                ) : (
-                                  <Clock size={13} />
-                                )}
-                                <span>{String(val)}</span>
-                              </button>
+                              <AppTooltip label={t.toggleStatusTitle}>
+                                <button
+                                  type="button"
+                                  className={`status-pill ${isDone ? "done" : "open"}`}
+                                  onClick={handleToggleCurrentStatus}
+                                >
+                                  {isDone ? (
+                                    <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                                  ) : (
+                                    <Clock size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                                  )}
+                                  <span>{String(val)}</span>
+                                </button>
+                              </AppTooltip>
                             ) : k === "updated" ? (
                               <span style={{ color: "var(--ink-muted)" }}>
                                 {String(val).slice(0, 10)}
@@ -2161,7 +2193,7 @@ export function App() {
                         className="add-prop-btn"
                         onClick={handleAddProperty}
                       >
-                        <Plus size={12} />
+                        <Plus size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
                         <span>{t.addProperty}</span>
                       </button>
                     )}
@@ -2196,7 +2228,7 @@ export function App() {
           onClick={() => setQuickEntryOpen(true)}
           aria-label={t.quickEntry}
         >
-          <Plus size={22} />
+          <Plus size={ICON_SIZE.lg} strokeWidth={ICON_STROKE} />
         </button>
 
         {searchOpen && (
@@ -2248,6 +2280,7 @@ export function App() {
 
         {toast && <div className="toast">{toast}</div>}
       </div>
+      </Tooltip.Group>
     </MantineProvider>
   );
 }

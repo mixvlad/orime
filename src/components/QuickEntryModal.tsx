@@ -15,6 +15,7 @@ import { useLocale } from "../i18n";
 import { formatShortDate } from "../utils/dateParser";
 import { isArchivedPath } from "../utils/paths";
 import { DatePickerPopover } from "./DatePickerPopover";
+import { AppTooltip, ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
 
 interface QuickEntryModalProps {
   files: TreeNode[];
@@ -216,7 +217,7 @@ export function QuickEntryModal({
                 titleInputRef.current?.focus();
               }}
             >
-              <Inbox size={13} />
+              <Inbox size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               <span>{t.inbox}</span>
             </button>
             <button
@@ -229,7 +230,7 @@ export function QuickEntryModal({
                 titleInputRef.current?.focus();
               }}
             >
-              <CheckSquare size={13} />
+              <CheckSquare size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               <span>{t.tasksTab}</span>
             </button>
             <button
@@ -242,18 +243,13 @@ export function QuickEntryModal({
                 titleInputRef.current?.focus();
               }}
             >
-              <FileText size={13} />
+              <FileText size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               <span>{t.pageTab}</span>
             </button>
           </div>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onClose}
-            aria-label={t.close}
-          >
-            <X size={15} />
-          </button>
+          <IconButton size="sm" tooltip={t.close} shortcut="Esc" onClick={onClose}>
+            <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+          </IconButton>
         </div>
 
         <div className="qe-body">
@@ -320,74 +316,76 @@ export function QuickEntryModal({
             )}
             {mode !== "inbox" && (
               <>
-                <button
-                  type="button"
-                  className={`qe-date-btn ${
-                    evening
-                      ? "evening"
-                      : when === todayIso
-                        ? "today"
-                        : when || someday
-                          ? "set"
-                          : ""
-                  }`}
-                  onClick={(e) => {
-                    const r = e.currentTarget.getBoundingClientRect();
-                    setDatePicker({
-                      mode: "when",
-                      anchorRect: {
-                        top: r.top,
-                        left: r.left,
-                        bottom: r.bottom,
-                        right: r.right,
-                      },
-                    });
-                  }}
-                  title={t.whenStartHead}
-                >
-                  {evening ? (
-                    <Moon size={12} />
-                  ) : when === todayIso ? (
-                    <Star size={12} />
-                  ) : someday ? (
-                    <Archive size={12} />
-                  ) : (
-                    <Calendar size={12} />
-                  )}
-                  <span>
-                    {someday
-                      ? t.somedayShort
-                      : evening
-                        ? t.evening
-                        : when
-                          ? formatShortDate(when, todayIso, locale)
-                          : t.whenShort}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className={`qe-date-btn ${deadline ? "deadline" : ""}`}
-                  onClick={(e) => {
-                    const r = e.currentTarget.getBoundingClientRect();
-                    setDatePicker({
-                      mode: "deadline",
-                      anchorRect: {
-                        top: r.top,
-                        left: r.left,
-                        bottom: r.bottom,
-                        right: r.right,
-                      },
-                    });
-                  }}
-                  title={t.deadlineHead}
-                >
-                  <Flag size={12} />
-                  <span>
-                    {deadline
-                      ? formatShortDate(deadline, todayIso, locale)
-                      : t.deadlineShort}
-                  </span>
-                </button>
+                <AppTooltip label={t.whenStartHead}>
+                  <button
+                    type="button"
+                    className={`qe-date-btn ${
+                      evening
+                        ? "evening"
+                        : when === todayIso
+                          ? "today"
+                          : when || someday
+                            ? "set"
+                            : ""
+                    }`}
+                    onClick={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      setDatePicker({
+                        mode: "when",
+                        anchorRect: {
+                          top: r.top,
+                          left: r.left,
+                          bottom: r.bottom,
+                          right: r.right,
+                        },
+                      });
+                    }}
+                  >
+                    {evening ? (
+                      <Moon size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    ) : when === todayIso ? (
+                      <Star size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    ) : someday ? (
+                      <Archive size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    ) : (
+                      <Calendar size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    )}
+                    <span>
+                      {someday
+                        ? t.somedayShort
+                        : evening
+                          ? t.evening
+                          : when
+                            ? formatShortDate(when, todayIso, locale)
+                            : t.whenShort}
+                    </span>
+                  </button>
+                </AppTooltip>
+                <AppTooltip label={t.deadlineHead}>
+                  <button
+                    type="button"
+                    className={`qe-date-btn ${deadline ? "deadline" : ""}`}
+                    onClick={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      setDatePicker({
+                        mode: "deadline",
+                        anchorRect: {
+                          top: r.top,
+                          left: r.left,
+                          bottom: r.bottom,
+                          right: r.right,
+                        },
+                      });
+                    }}
+                  >
+                    <Flag size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    <span>
+                      {deadline
+                        ? formatShortDate(deadline, todayIso, locale)
+                        : t.deadlineShort}
+                    </span>
+                  </button>
+                </AppTooltip>
               </>
             )}
           </div>

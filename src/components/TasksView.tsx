@@ -33,6 +33,13 @@ import {
   type DateSelection,
 } from "./DatePickerPopover";
 import { InlineMarkdownText } from "./InlineMarkdownText";
+import {
+  AppTooltip,
+  ICON_SIZE,
+  ICON_STROKE,
+  ICON_STROKE_CHECK,
+  ICON_STROKE_HEADING,
+} from "./ui";
 
 export type TasksViewMode = "today" | "upcoming" | "all";
 
@@ -425,7 +432,7 @@ export function TasksView({
               onClick={() => handleToggleTask(task)}
               aria-label={task.checked ? t.uncheckTaskAria : t.checkTaskAria}
             >
-              {task.checked && <Check size={11} strokeWidth={3} />}
+              {task.checked && <Check size={ICON_SIZE.xs} strokeWidth={ICON_STROKE_CHECK} />}
             </button>
             <input
               className={`tv-sheet-title ${task.checked ? "checked" : ""}`}
@@ -439,24 +446,25 @@ export function TasksView({
               }}
               aria-label={t.taskTitleAria}
             />
-            <button
-              type="button"
-              className="tv-source-link"
-              onClick={() =>
-                onOpenNote(
-                  task.filePath,
-                  task.section ? { heading: task.section } : undefined
-                )
-              }
-              title={t.openFileTitle(task.filePath)}
-            >
-              {task.fileIcon && <span style={{ flexShrink: 0 }}>{task.fileIcon}</span>}
-              <span className="tv-source-link-text">
-                {task.fileName}
-                {task.section ? ` · ${task.section}` : ""}
-              </span>
-              <ExternalLink size={11} style={{ flexShrink: 0 }} />
-            </button>
+            <AppTooltip label={t.openFileTitle(task.filePath)}>
+              <button
+                type="button"
+                className="tv-source-link"
+                onClick={() =>
+                  onOpenNote(
+                    task.filePath,
+                    task.section ? { heading: task.section } : undefined
+                  )
+                }
+              >
+                {task.fileIcon && <span style={{ flexShrink: 0 }}>{task.fileIcon}</span>}
+                <span className="tv-source-link-text">
+                  {task.fileName}
+                  {task.section ? ` · ${task.section}` : ""}
+                </span>
+                <ExternalLink size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} style={{ flexShrink: 0 }} />
+              </button>
+            </AppTooltip>
           </div>
 
           {task.noteLines.length > 0 && (
@@ -501,7 +509,7 @@ export function TasksView({
                   onClick={() => handleToggleSubtask(task, sub)}
                   aria-label={sub.checked ? t.uncheckStepAria : t.checkStepAria}
                 >
-                  {sub.checked && <Check size={9} strokeWidth={3} />}
+                  {sub.checked && <Check size={10} strokeWidth={ICON_STROKE_CHECK} />}
                 </button>
                 <span className="tv-sub-text">
                   <InlineMarkdownText
@@ -513,7 +521,7 @@ export function TasksView({
               </div>
             ))}
             <div className="tv-sub-add">
-              <Plus size={13} className="tv-sub-add-ico" />
+              <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="tv-sub-add-ico" />
               <input
                 className="tv-sub-input"
                 value={newSubtask}
@@ -544,13 +552,13 @@ export function TasksView({
               onClick={(e) => openPicker(e, "when", task)}
             >
               {task.evening ? (
-                <Moon size={13} />
+                <Moon size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               ) : task.when === todayIso ? (
-                <Star size={13} />
+                <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               ) : task.someday ? (
-                <Archive size={13} />
+                <Archive size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               ) : (
-                <Calendar size={13} />
+                <Calendar size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               )}
               <span>{whenLabel || t.whenBtn}</span>
             </button>
@@ -563,7 +571,7 @@ export function TasksView({
                 }`}
                 onClick={(e) => openPicker(e, "deadline", task)}
               >
-                <Flag size={13} />
+                <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                 <span>
                   {deadlineInfo
                     ? (() => {
@@ -618,10 +626,9 @@ export function TasksView({
         </button>
 
         {showYellowDot && (
-          <span
-            className="tv-yellow-dot"
-            title={t.yellowDotTitle}
-          />
+          <AppTooltip label={t.yellowDotTitle}>
+            <span className="tv-yellow-dot" />
+          </AppTooltip>
         )}
 
         <div className="tv-row-main">
@@ -636,86 +643,91 @@ export function TasksView({
 
         <div className="tv-row-meta">
           {subTotal > 0 && (
-            <span
-              className="tv-meta-chip"
-              title={t.stepsTitle(subDone, subTotal)}
-            >
-              <ListChecks size={12} />
-              <span>
-                {subDone}/{subTotal}
+            <AppTooltip label={t.stepsTitle(subDone, subTotal)}>
+              <span className="tv-meta-chip">
+                <ListChecks size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                <span>
+                  {subDone}/{subTotal}
+                </span>
               </span>
-            </span>
+            </AppTooltip>
           )}
           {task.noteLines.length > 0 && (
-            <span className="tv-meta-chip icon-only" title={t.hasNoteTitle}>
-              <FileText size={12} />
-            </span>
+            <AppTooltip label={t.hasNoteTitle}>
+              <span className="tv-meta-chip icon-only">
+                <FileText size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+              </span>
+            </AppTooltip>
           )}
           {task.images.length > 0 && (
-            <span
-              className="tv-meta-chip"
-              title={t.attachmentsTitle(task.images.length)}
-            >
-              <Paperclip size={12} />
-              {task.images.length > 1 && <span>{task.images.length}</span>}
-            </span>
+            <AppTooltip label={t.attachmentsTitle(task.images.length)}>
+              <span className="tv-meta-chip">
+                <Paperclip size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                {task.images.length > 1 && <span>{task.images.length}</span>}
+              </span>
+            </AppTooltip>
           )}
           {!opts?.hideSource && (
-            <span className="tv-source-tag" title={task.filePath}>
-              {task.fileName}
-            </span>
+            <AppTooltip label={task.filePath}>
+              <span className="tv-source-tag">
+                {task.fileName}
+              </span>
+            </AppTooltip>
           )}
           {mode !== "today" && whenLabel && (
-            <button
-              type="button"
-              className={`tv-when-pill ${
-                task.evening
-                  ? "evening"
-                  : task.when === todayIso
-                    ? "today"
-                    : ""
-              }`}
-              onClick={(e) => openPicker(e, "when", task)}
-              title={t.changeWhenTitle}
-            >
-              {task.evening ? (
-                <Moon size={11} />
-              ) : task.when === todayIso ? (
-                <Star size={11} />
-              ) : null}
-              <span>{whenLabel}</span>
-            </button>
+            <AppTooltip label={t.changeWhenTitle}>
+              <button
+                type="button"
+                className={`tv-when-pill ${
+                  task.evening
+                    ? "evening"
+                    : task.when === todayIso
+                      ? "today"
+                      : ""
+                }`}
+                onClick={(e) => openPicker(e, "when", task)}
+              >
+                {task.evening ? (
+                  <Moon size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                ) : task.when === todayIso ? (
+                  <Star size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                ) : null}
+                <span>{whenLabel}</span>
+              </button>
+            </AppTooltip>
           )}
           {deadlineInfo && (
-            <button
-              type="button"
-              className={`tv-deadline-pill ${deadlineInfo.tone}`}
-              onClick={(e) => openPicker(e, "deadline", task)}
-              title={t.deadlineTitle(task.deadline!)}
-            >
-              <Flag size={11} />
-              <span>{deadlineInfo.text}</span>
-            </button>
+            <AppTooltip label={t.deadlineTitle(task.deadline!)}>
+              <button
+                type="button"
+                className={`tv-deadline-pill ${deadlineInfo.tone}`}
+                onClick={(e) => openPicker(e, "deadline", task)}
+              >
+                <Flag size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                <span>{deadlineInfo.text}</span>
+              </button>
+            </AppTooltip>
           )}
           {opts?.showQuickStar &&
             !task.checked &&
             task.when !== todayIso && (
-              <button
-                type="button"
-                className="tv-quick-star"
-                title={t.pullToToday}
-                aria-label={t.pullToToday}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleApplyDate(task, {
-                    when: todayIso,
-                    evening: false,
-                    someday: false,
-                  });
-                }}
-              >
-                <Star size={13} />
-              </button>
+              <AppTooltip label={t.pullToToday}>
+                <button
+                  type="button"
+                  className="tv-quick-star"
+                  aria-label={t.pullToToday}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleApplyDate(task, {
+                      when: todayIso,
+                      evening: false,
+                      someday: false,
+                    });
+                  }}
+                >
+                  <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                </button>
+              </AppTooltip>
             )}
         </div>
       </div>
@@ -734,7 +746,7 @@ export function TasksView({
       if (daytime.length === 0 && evening.length === 0) {
         return (
           <div className="tv-empty-state">
-            <Star size={28} className="tv-empty-ico" />
+            <Star size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} className="tv-empty-ico" />
             <p className="tv-empty-title">{t.todayEmptyTitle}</p>
             <p className="tv-empty-sub">{t.todayEmptySub}</p>
             <div className="tv-empty-actions">
@@ -798,7 +810,7 @@ export function TasksView({
           {evening.length > 0 && (
             <section className="tv-section evening-section">
               <div className="tv-heading evening">
-                <Moon size={14} />
+                <Moon size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
                 <span>{t.evening}</span>
                 <small>{evening.length}</small>
               </div>
@@ -815,7 +827,7 @@ export function TasksView({
       if (filteredTasks.length === 0) {
         return (
           <div className="tv-empty-state">
-            <Calendar size={26} className="tv-empty-ico muted" />
+            <Calendar size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} className="tv-empty-ico muted" />
             <p className="tv-empty-title">
               {upcomingTab === "deadlines"
                 ? t.upcomingDeadlinesEmpty
@@ -999,11 +1011,11 @@ export function TasksView({
           <div className="tv-header-left">
             <div className="tv-title-row">
               {mode === "today" ? (
-                <Star size={24} className="tv-head-ico today" />
+                <Star size={ICON_SIZE.lg} strokeWidth={ICON_STROKE_HEADING} className="tv-head-ico today" />
               ) : mode === "upcoming" ? (
-                <Calendar size={23} className="tv-head-ico upcoming" />
+                <Calendar size={ICON_SIZE.lg} strokeWidth={ICON_STROKE_HEADING} className="tv-head-ico upcoming" />
               ) : (
-                <Layers size={23} className="tv-head-ico all" />
+                <Layers size={ICON_SIZE.lg} strokeWidth={ICON_STROKE_HEADING} className="tv-head-ico all" />
               )}
               <h1 className="tv-title">
                 {mode === "today"
@@ -1020,31 +1032,36 @@ export function TasksView({
 
           <div className="tv-header-actions" onClick={(e) => e.stopPropagation()}>
             {checkedVisible.length > 0 && (
-              <button
-                type="button"
-                className="archive-done-btn"
-                disabled={archiving}
-                onClick={handleArchiveChecked}
-                title={t.moveDoneTitle(checkedVisible.length)}
+              <AppTooltip
+                label={t.moveDoneTitle(checkedVisible.length).replace(/\s*\(⌘⇧L\)/, "")}
+                shortcut="⌘⇧L"
               >
-                <CheckCircle2 size={13} />
-                <span>
-                  {archiving
-                    ? t.movingDone
-                    : t.moveDoneBtn(checkedVisible.length)}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  className="archive-done-btn"
+                  disabled={archiving}
+                  onClick={handleArchiveChecked}
+                >
+                  <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <span>
+                    {archiving
+                      ? t.movingDone
+                      : t.moveDoneBtn(checkedVisible.length)}
+                  </span>
+                </button>
+              </AppTooltip>
             )}
             {mode === "today" && (
-              <button
-                type="button"
-                className={`tv-ghost-btn ${groupBySource ? "active" : ""}`}
-                onClick={() => setGroupBySource((v) => !v)}
-                title={t.groupByProjectTitle}
-              >
-                <FolderKanban size={13} />
-                <span>{t.groupByProject}</span>
-              </button>
+              <AppTooltip label={t.groupByProjectTitle}>
+                <button
+                  type="button"
+                  className={`tv-ghost-btn ${groupBySource ? "active" : ""}`}
+                  onClick={() => setGroupBySource((v) => !v)}
+                >
+                  <FolderKanban size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <span>{t.groupByProject}</span>
+                </button>
+              </AppTooltip>
             )}
             <button
               type="button"
@@ -1053,7 +1070,7 @@ export function TasksView({
                 onOpenQuickEntry(mode === "today" ? { when: todayIso } : undefined)
               }
             >
-              <Plus size={14} />
+              <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               <span>{t.addTaskBtn}</span>
             </button>
           </div>
@@ -1109,7 +1126,7 @@ export function TasksView({
             </div>
 
             <label className="tv-filter-input-wrap">
-              <Search size={13} />
+              <Search size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
               <input
                 className="tv-filter-input"
                 value={filterText}

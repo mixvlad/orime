@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { filterSuggestionItems } from "@blocknote/core/extensions";
 import {
   FilePanelExtension,
@@ -20,7 +20,6 @@ import {
   useExtensionState,
 } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
-import "@blocknote/core/fonts/inter.css";
 import "@blocknote/mantine/style.css";
 import {
   CheckSquare,
@@ -36,6 +35,7 @@ import {
 } from "lucide-react";
 import { uploadAttachment } from "../api";
 import { useLocale } from "../i18n";
+import { ICON_SIZE, ICON_STROKE } from "./ui";
 import {
   preprocessMarkdownForBlockNote,
   serializeBlocksToMarkdown,
@@ -440,21 +440,21 @@ function getActiveBlocks(editor: any): any[] {
 function iconForTarget(t: TurnIntoTarget) {
   switch (t.type) {
     case "checkListItem":
-      return <CheckSquare size={14} />;
+      return <CheckSquare size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
     case "paragraph":
-      return <Type size={14} />;
+      return <Type size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
     case "heading":
-      if (t.level === 1) return <Heading1 size={14} />;
-      if (t.level === 2) return <Heading2 size={14} />;
-      return <Heading3 size={14} />;
+      if (t.level === 1) return <Heading1 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      if (t.level === 2) return <Heading2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      return <Heading3 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
     case "bulletListItem":
-      return <List size={14} />;
+      return <List size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
     case "numberedListItem":
-      return <ListOrdered size={14} />;
+      return <ListOrdered size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
     case "quote":
-      return <Quote size={14} />;
+      return <Quote size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
     case "codeBlock":
-      return <Code2 size={14} />;
+      return <Code2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
   }
 }
 
@@ -519,13 +519,69 @@ function CustomDragHandleMenu() {
         onClick={duplicateBlock}
       >
         <span className="turn-into-item-row">
-          <Copy size={14} />
+          <Copy size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
           <span>{t.duplicate}</span>
         </span>
       </Components.Generic.Menu.Item>
       <BlockColorsItem>{t.color}</BlockColorsItem>
       <RemoveBlockItem>{t.deleteBlock}</RemoveBlockItem>
     </DragHandleMenu>
+  );
+}
+
+function AlignedSideMenu(props: any) {
+  const menuWrapRef = useRef<HTMLDivElement | null>(null);
+  const hoveredBlock = useExtensionState(SideMenuExtension, {
+    selector: (s) => (s ? s.block : undefined),
+  });
+  const headingLevel = (hoveredBlock?.props as { level?: number } | undefined)?.level;
+
+  // Measure the hovered block's actual first-line center relative to .bn-block-outer top
+  // (independent of Floating UI's async positioning) and compensate BlockNote's hardcoded crossAxis offsets.
+  useLayoutEffect(() => {
+    const wrap = menuWrapRef.current;
+    if (!wrap || !hoveredBlock?.id) return;
+
+    const outer = document.querySelector(
+      `.bn-block-outer[data-id="${CSS.escape(hoveredBlock.id)}"]`
+    ) as HTMLElement | null;
+    if (!outer) return;
+
+    const content = outer.querySelector(".bn-block-content") as HTMLElement | null;
+    const inline = (content?.querySelector(".bn-inline-content") || content) as HTMLElement | null;
+    if (!inline) return;
+
+    const outerRect = outer.getBoundingClientRect();
+    const inlineRect = inline.getBoundingClientRect();
+    if (inlineRect.height <= 0) return;
+
+    const cs = window.getComputedStyle(inline);
+    const parsedLh = parseFloat(cs.lineHeight);
+    const fontSize = parseFloat(cs.fontSize) || 15;
+    const firstLineH = Number.isFinite(parsedLh) ? parsedLh : fontSize * 1.4;
+    const menuHalfH = 12; // .bn-side-menu is 24px tall
+    const desiredTopFromOuter =
+      inlineRect.top - outerRect.top + Math.min(inlineRect.height, firstLineH) / 2 - menuHalfH;
+
+    let bnOffset = 0;
+    if (hoveredBlock.type === "heading") {
+      if (headingLevel === 1) bnOffset = 39;
+      else if (headingLevel === 2) bnOffset = 27;
+      else if (headingLevel === 3) bnOffset = 18.5;
+    } else if (hoveredBlock.type === "file") {
+      bnOffset = 4;
+    } else if (hoveredBlock.type === "audio" || hoveredBlock.type === "table") {
+      bnOffset = 15;
+    }
+
+    const delta = Math.round((desiredTopFromOuter - bnOffset) * 2) / 2;
+    wrap.style.transform = `translateY(${delta}px)`;
+  }, [hoveredBlock?.id, hoveredBlock?.type, headingLevel]);
+
+  return (
+    <div ref={menuWrapRef} className="bn-side-menu-align">
+      <SideMenu {...props} dragHandleMenu={CustomDragHandleMenu} />
+    </div>
   );
 }
 
@@ -997,9 +1053,7 @@ export function BlockEditor({
         onChange={handleChange}
       >
         <SideMenuController
-          sideMenu={(props) => (
-            <SideMenu {...props} dragHandleMenu={CustomDragHandleMenu} />
-          )}
+          sideMenu={(props) => <AlignedSideMenu {...props} />}
         />
         <SuggestionMenuController
           triggerCharacter="/"

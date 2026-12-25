@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useLocale } from "../i18n";
+import { ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
 
 const EMOJI_PRESETS = [
   "⏰", "✅", "📋", "📝", "📌", "🎯", "🔥", "⚡",
@@ -70,17 +71,17 @@ export function EmojiPickerPopover({
           placeholder={t.emojiPlaceholder}
         />
         {currentIcon && (
-          <button
-            type="button"
+          <IconButton
+            size="sm"
             className="emoji-clear-btn"
+            tooltip={t.removeIcon}
             onClick={() => {
               onSelect("");
               onClose();
             }}
-            title={t.removeIcon}
           >
-            <X size={13} />
-          </button>
+            <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+          </IconButton>
         )}
       </div>
 

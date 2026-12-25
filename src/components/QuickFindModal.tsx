@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { searchNotes, type SearchHit, type TreeNode } from "../api";
 import { useLocale } from "../i18n";
+import { AppTooltip, ICON_SIZE, ICON_STROKE } from "./ui";
 import { isArchivedPath, isDonePath } from "../utils/paths";
 import type { TasksViewMode } from "./TasksView";
 
@@ -469,23 +470,23 @@ export function QuickFindModal({
     }
     switch (row.viewIcon) {
       case "inbox":
-        return <Inbox size={14} className="qf-icon inbox" />;
+        return <Inbox size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon inbox" />;
       case "today":
-        return <Star size={14} className="qf-icon today" />;
+        return <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon today" />;
       case "upcoming":
-        return <Calendar size={14} className="qf-icon upcoming" />;
+        return <Calendar size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon upcoming" />;
       case "all":
-        return <Layers size={14} className="qf-icon all" />;
+        return <Layers size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon all" />;
       case "decisions":
-        return <Table2 size={14} className="qf-icon decisions" />;
+        return <Table2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon decisions" />;
       case "logbook":
-        return <BookCheck size={14} className="qf-icon logbook" />;
+        return <BookCheck size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon logbook" />;
       case "heading":
-        return <Hash size={13} className="qf-icon muted" />;
+        return <Hash size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon muted" />;
       case "search":
-        return <Search size={14} className="qf-icon accent" />;
+        return <Search size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon accent" />;
       default:
-        return <FileText size={14} className="qf-icon muted" />;
+        return <FileText size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon muted" />;
     }
   };
 
@@ -505,7 +506,7 @@ export function QuickFindModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="search-input-wrap">
-          <Search size={16} className="qf-search-glyph" />
+          <Search size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="qf-search-glyph" />
           <input
             ref={inputRef}
             autoFocus
@@ -518,17 +519,18 @@ export function QuickFindModal({
             placeholder={t.quickFindPlaceholder}
           />
           {normQ && (
-            <button
-              type="button"
-              className={`qf-scope-pill ${effectiveDeep ? "active" : ""}`}
-              onClick={() => {
-                setDeepMode((v) => !v);
-                inputRef.current?.focus();
-              }}
-              title={t.toggleSearchScope}
-            >
-              {effectiveDeep ? t.scopeTextArchive : t.scopeTitles}
-            </button>
+            <AppTooltip label={t.toggleSearchScope}>
+              <button
+                type="button"
+                className={`qf-scope-pill ${effectiveDeep ? "active" : ""}`}
+                onClick={() => {
+                  setDeepMode((v) => !v);
+                  inputRef.current?.focus();
+                }}
+              >
+                {effectiveDeep ? t.scopeTextArchive : t.scopeTitles}
+              </button>
+            </AppTooltip>
           )}
         </div>
 
