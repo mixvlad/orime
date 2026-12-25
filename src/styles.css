@@ -982,7 +982,7 @@ body,
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 32px 56px 120px;
+  padding: 32px 60px 120px;
 }
 
 .doc-inner {
@@ -1174,7 +1174,7 @@ body,
 
 /* ── BlockNote calm typography & aligned side-menu ── */
 .bn-wrapper {
-  margin-left: -42px;
+  margin-left: -54px;
 }
 
 .bn-container .bn-editor {
@@ -1183,45 +1183,50 @@ body,
   color: var(--ink) !important;
   font-size: var(--text-doc) !important;
   line-height: 1.58 !important;
-  padding-inline: 42px !important;
+  padding-inline: 54px !important;
 }
 
 .bn-container .bn-block-outer {
   line-height: 1.58;
 }
 
-/* Keep BlockNote side-menu (+ and ⠿) compact, crisp, and never clipped off-left */
+/* BlockNote side-menu (+ and ⠿) — unified Lucide 16px / stroke 1.65 (Variant B) */
 .bn-mantine .bn-side-menu {
   height: 24px !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 1px !important;
+  gap: 2px !important;
   padding-right: 4px;
 }
 
 .bn-mantine .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item),
 .bn-mantine .bn-side-menu > [draggable="true"] {
-  width: 20px !important;
-  height: 20px !important;
-  min-width: 20px !important;
-  min-height: 20px !important;
-  border-radius: var(--radius-xs) !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  border-radius: 5px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   color: var(--ink-faint) !important;
-  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform 140ms var(--ease-out);
+}
+
+.bn-mantine .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item):active {
+  transform: scale(0.95);
 }
 
 .bn-mantine .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item):hover {
   background: var(--bg-hover) !important;
-  color: var(--ink-muted) !important;
+  color: var(--ink) !important;
 }
 
 .bn-mantine .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item) svg {
-  width: 15px !important;
-  height: 15px !important;
+  width: 16px !important;
+  height: 16px !important;
   color: inherit !important;
+  flex-shrink: 0;
 }
 
 /* Reset browser default heading margins & unify vertical rhythm */

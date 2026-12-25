@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactElement, type ReactNode } from "react";
-import { Tooltip, type FloatingPosition } from "@mantine/core";
+import { Tooltip, type FloatingPosition, type TooltipProps } from "@mantine/core";
 
 /**
  * Orime Design System — Icon & Interactive Primitives
@@ -22,7 +22,8 @@ export const ICON_STROKE = 1.65;
 export const ICON_STROKE_HEADING = 1.75;
 export const ICON_STROKE_CHECK = 2.75;
 
-export interface AppTooltipProps {
+export interface AppTooltipProps
+  extends Omit<TooltipProps, "label" | "children" | "position" | "disabled"> {
   label: ReactNode;
   shortcut?: string;
   position?: FloatingPosition;
@@ -30,37 +31,46 @@ export interface AppTooltipProps {
   children: ReactElement;
 }
 
-export function AppTooltip({
-  label,
-  shortcut,
-  position = "top",
-  disabled = false,
-  children,
-}: AppTooltipProps) {
-  if (disabled || !label) return children;
-  const content = shortcut ? (
-    <span className="orime-tooltip-inner">
-      <span>{label}</span>
-      <kbd className="orime-tooltip-kbd">{shortcut}</kbd>
-    </span>
-  ) : (
-    label
-  );
+export const AppTooltip = forwardRef<HTMLDivElement, AppTooltipProps>(
+  function AppTooltip(
+    {
+      label,
+      shortcut,
+      position = "top",
+      disabled = false,
+      children,
+      ...rest
+    },
+    ref
+  ) {
+    const isDisabled = disabled || !label;
+    const content = shortcut ? (
+      <span className="orime-tooltip-inner">
+        <span>{label}</span>
+        <kbd className="orime-tooltip-kbd">{shortcut}</kbd>
+      </span>
+    ) : (
+      label
+    );
 
-  return (
-    <Tooltip
-      label={content}
-      position={position}
-      offset={6}
-      withArrow={false}
-      events={{ hover: true, focus: true, touch: false }}
-      transitionProps={{ duration: 110, transition: "fade" }}
-      classNames={{ tooltip: "orime-tooltip" }}
-    >
-      {children}
-    </Tooltip>
-  );
-}
+    return (
+      <Tooltip
+        ref={ref}
+        label={content}
+        position={position}
+        offset={6}
+        disabled={isDisabled}
+        withArrow={false}
+        events={{ hover: true, focus: true, touch: false }}
+        transitionProps={{ duration: 110, transition: "fade" }}
+        classNames={{ tooltip: "orime-tooltip" }}
+        {...rest}
+      >
+        {children}
+      </Tooltip>
+    );
+  }
+);
 
 export interface IconButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "title"> {

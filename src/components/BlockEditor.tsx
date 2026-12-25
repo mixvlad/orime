@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { filterSuggestionItems } from "@blocknote/core/extensions";
 import {
   FilePanelExtension,
   FormattingToolbarExtension,
   SideMenuExtension,
+  SuggestionMenu,
 } from "@blocknote/core/extensions";
 import { en, ru } from "@blocknote/core/locales";
 import {
@@ -17,7 +18,9 @@ import {
   useBlockNoteEditor,
   useComponentsContext,
   useCreateBlockNote,
+  useExtension,
   useExtensionState,
+  usePortalElement,
 } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/mantine/style.css";
@@ -25,17 +28,19 @@ import {
   CheckSquare,
   Code2,
   Copy,
+  GripVertical,
   Heading1,
   Heading2,
   Heading3,
   List,
   ListOrdered,
+  Plus,
   Quote,
   Type,
 } from "lucide-react";
 import { uploadAttachment } from "../api";
 import { useLocale } from "../i18n";
-import { ICON_SIZE, ICON_STROKE } from "./ui";
+import { AppTooltip, ICON_SIZE, ICON_STROKE } from "./ui";
 import {
   preprocessMarkdownForBlockNote,
   serializeBlocksToMarkdown,
@@ -529,6 +534,108 @@ function CustomDragHandleMenu() {
   );
 }
 
+function OrimeAddBlockButton() {
+  const { t } = useLocale();
+  const Components = useComponentsContext()!;
+  const editor = useBlockNoteEditor();
+  const suggestionMenu = useExtension(SuggestionMenu);
+  const block = useExtensionState(SideMenuExtension, {
+    editor,
+    selector: (state) => state?.block,
+  });
+
+  if (!block) return null;
+
+  const onClick = () => {
+    const content = (block as any).content;
+    if (content !== undefined && Array.isArray(content) && content.length === 0) {
+      editor.setTextCursorPosition(block);
+      suggestionMenu.openSuggestionMenu("/");
+    } else {
+      const inserted = editor.insertBlocks(
+        [{ type: "paragraph" }],
+        block,
+        "after"
+      )[0];
+      editor.setTextCursorPosition(inserted);
+      suggestionMenu.openSuggestionMenu("/");
+    }
+  };
+
+  return (
+    <AppTooltip label={t.addBlockTooltip} position="top">
+      <Components.SideMenu.Button
+        className="bn-button"
+        label={t.addBlockTooltip}
+        onClick={onClick}
+        icon={
+          <Plus
+            size={ICON_SIZE.md}
+            strokeWidth={ICON_STROKE}
+            data-test="dragHandleAdd"
+          />
+        }
+      />
+    </AppTooltip>
+  );
+}
+
+function OrimeDragHandleButton() {
+  const { t } = useLocale();
+  const Components = useComponentsContext()!;
+  const portalElement = usePortalElement();
+  const sideMenu = useExtension(SideMenuExtension);
+  const block = useExtensionState(SideMenuExtension, {
+    selector: (state) => state?.block,
+  });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  if (!block) return null;
+
+  return (
+    <Components.Generic.Menu.Root
+      onOpenChange={(open) => {
+        setMenuOpen(open);
+        if (open) sideMenu.freezeMenu();
+        else sideMenu.unfreezeMenu();
+      }}
+      position="left"
+      portalElement={portalElement}
+    >
+      <Components.Generic.Menu.Trigger>
+        <AppTooltip
+          label={t.dragHandleTooltip}
+          position="top"
+          disabled={menuOpen || isDragging}
+        >
+          <Components.SideMenu.Button
+            label={t.dragHandleTooltip}
+            draggable
+            onDragStart={(e) => {
+              setIsDragging(true);
+              sideMenu.blockDragStart(e, block);
+            }}
+            onDragEnd={() => {
+              setIsDragging(false);
+              sideMenu.blockDragEnd();
+            }}
+            className="bn-button"
+            icon={
+              <GripVertical
+                size={ICON_SIZE.md}
+                strokeWidth={ICON_STROKE}
+                data-test="dragHandle"
+              />
+            }
+          />
+        </AppTooltip>
+      </Components.Generic.Menu.Trigger>
+      <CustomDragHandleMenu />
+    </Components.Generic.Menu.Root>
+  );
+}
+
 function AlignedSideMenu(props: any) {
   const menuWrapRef = useRef<HTMLDivElement | null>(null);
   const hoveredBlock = useExtensionState(SideMenuExtension, {
@@ -580,7 +687,10 @@ function AlignedSideMenu(props: any) {
 
   return (
     <div ref={menuWrapRef} className="bn-side-menu-align">
-      <SideMenu {...props} dragHandleMenu={CustomDragHandleMenu} />
+      <SideMenu {...props}>
+        <OrimeAddBlockButton />
+        <OrimeDragHandleButton />
+      </SideMenu>
     </div>
   );
 }

@@ -256,6 +256,8 @@ export const STRINGS = {
     removeIcon: "Remove icon",
 
     // BlockEditor menu
+    addBlockTooltip: "Add block",
+    dragHandleTooltip: "Drag · Block menu",
     turnInto: "Turn into",
     duplicate: "Duplicate",
     color: "Color",
@@ -514,6 +516,8 @@ export const STRINGS = {
     emojiPlaceholder: "Вставь любой эмодзи (⌃⌘Space) + Enter",
     removeIcon: "Убрать иконку",
 
+    addBlockTooltip: "Добавить блок",
+    dragHandleTooltip: "Перетащить · Меню блока",
     turnInto: "Превратить в",
     duplicate: "Дублировать",
     color: "Цвет",
