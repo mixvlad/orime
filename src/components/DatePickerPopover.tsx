@@ -1,15 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Archive,
-  Calendar,
+  CalendarBlank,
   Flag,
   Moon,
   Star,
   Sun,
   X,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { useLocale } from "../i18n";
-import { ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
+import { ICON_SIZE, ICON_WEIGHT, IconButton } from "./ui";
 import {
   addDaysIso,
   isoToUtcDate,
@@ -130,7 +130,7 @@ export function DatePickerPopover({
       <div className="dp-head">
         <span>{mode === "when" ? t.whenStartHead : t.deadlineHead}</span>
         <IconButton size="sm" tooltip={t.close} shortcut="Esc" onClick={onClose}>
-          <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+          <X size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
         </IconButton>
       </div>
 
@@ -174,7 +174,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico today" />
+            <Star size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="dp-ico today" />
             <span>{t.today}</span>
           </button>
           <button
@@ -185,7 +185,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Moon size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico evening" />
+            <Moon size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="dp-ico evening" />
             <span>{t.evening}</span>
           </button>
           <button
@@ -196,7 +196,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Sun size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
+            <Sun size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="dp-ico muted" />
             <span>{t.tomorrow}</span>
           </button>
           <button
@@ -207,7 +207,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Calendar size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
+            <CalendarBlank size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="dp-ico muted" />
             <span>{t.nextWeek}</span>
           </button>
           <button
@@ -218,7 +218,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Archive size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
+            <Archive size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="dp-ico muted" />
             <span>{t.somedayTab}</span>
           </button>
         </div>
@@ -232,7 +232,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico deadline" />
+            <Flag size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="dp-ico deadline" />
             <span>{t.today}</span>
           </button>
           <button
@@ -243,7 +243,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
+            <Flag size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="dp-ico muted" />
             <span>{t.tomorrow}</span>
           </button>
           <button
@@ -254,7 +254,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
+            <Flag size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="dp-ico muted" />
             <span>{t.endOfWeek}</span>
           </button>
           <button
@@ -265,7 +265,7 @@ export function DatePickerPopover({
               onClose();
             }}
           >
-            <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="dp-ico muted" />
+            <Flag size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="dp-ico muted" />
             <span>{t.nextWeek}</span>
           </button>
         </div>

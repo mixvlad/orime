@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  BookCheck,
-  Calendar,
+  BookBookmark,
+  CalendarBlank,
   FileText,
   Hash,
-  Inbox,
-  Layers,
-  Search,
+  MagnifyingGlass,
+  Stack,
   Star,
-  Table2,
-} from "lucide-react";
+  Table,
+  Tray,
+} from "@phosphor-icons/react";
 import { searchNotes, type SearchHit, type TreeNode } from "../api";
 import { useLocale } from "../i18n";
-import { AppTooltip, ICON_SIZE, ICON_STROKE } from "./ui";
+import { AppTooltip, ICON_SIZE, ICON_WEIGHT } from "./ui";
 import { isArchivedPath, isDonePath } from "../utils/paths";
 import type { TasksViewMode } from "./TasksView";
 
@@ -470,23 +470,23 @@ export function QuickFindModal({
     }
     switch (row.viewIcon) {
       case "inbox":
-        return <Inbox size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon inbox" />;
+        return <Tray size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="qf-icon inbox" />;
       case "today":
-        return <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon today" />;
+        return <Star size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="qf-icon today" />;
       case "upcoming":
-        return <Calendar size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon upcoming" />;
+        return <CalendarBlank size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="qf-icon upcoming" />;
       case "all":
-        return <Layers size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon all" />;
+        return <Stack size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="qf-icon all" />;
       case "decisions":
-        return <Table2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon decisions" />;
+        return <Table size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="qf-icon decisions" />;
       case "logbook":
-        return <BookCheck size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon logbook" />;
+        return <BookBookmark size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} className="qf-icon logbook" />;
       case "heading":
-        return <Hash size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon muted" />;
+        return <Hash size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="qf-icon muted" />;
       case "search":
-        return <Search size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon accent" />;
+        return <MagnifyingGlass size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="qf-icon accent" />;
       default:
-        return <FileText size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="qf-icon muted" />;
+        return <FileText size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="qf-icon muted" />;
     }
   };
 
@@ -506,7 +506,7 @@ export function QuickFindModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="search-input-wrap">
-          <Search size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="qf-search-glyph" />
+          <MagnifyingGlass size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} className="qf-search-glyph" />
           <input
             ref={inputRef}
             autoFocus

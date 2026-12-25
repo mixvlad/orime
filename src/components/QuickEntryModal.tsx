@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive,
-  Calendar,
+  CalendarBlank,
   CheckSquare,
   FileText,
   Flag,
-  Inbox,
   Moon,
   Star,
+  Tray,
   X,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { createQuickEntry, type TreeNode } from "../api";
 import { useLocale } from "../i18n";
 import { formatShortDate } from "../utils/dateParser";
 import { isArchivedPath } from "../utils/paths";
 import { DatePickerPopover } from "./DatePickerPopover";
-import { AppTooltip, ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
+import { AppTooltip, ICON_SIZE, ICON_WEIGHT, IconButton } from "./ui";
 
 interface QuickEntryModalProps {
   files: TreeNode[];
@@ -217,7 +217,7 @@ export function QuickEntryModal({
                 titleInputRef.current?.focus();
               }}
             >
-              <Inbox size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              <Tray size={ICON_SIZE.sm} weight={mode === "inbox" ? ICON_WEIGHT.nav : ICON_WEIGHT.ui} />
               <span>{t.inbox}</span>
             </button>
             <button
@@ -230,7 +230,7 @@ export function QuickEntryModal({
                 titleInputRef.current?.focus();
               }}
             >
-              <CheckSquare size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              <CheckSquare size={ICON_SIZE.sm} weight={mode === "todo" ? ICON_WEIGHT.nav : ICON_WEIGHT.ui} />
               <span>{t.tasksTab}</span>
             </button>
             <button
@@ -243,12 +243,12 @@ export function QuickEntryModal({
                 titleInputRef.current?.focus();
               }}
             >
-              <FileText size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              <FileText size={ICON_SIZE.sm} weight={mode === "page" ? ICON_WEIGHT.nav : ICON_WEIGHT.ui} />
               <span>{t.pageTab}</span>
             </button>
           </div>
           <IconButton size="sm" tooltip={t.close} shortcut="Esc" onClick={onClose}>
-            <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+            <X size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
           </IconButton>
         </div>
 
@@ -342,13 +342,13 @@ export function QuickEntryModal({
                     }}
                   >
                     {evening ? (
-                      <Moon size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                      <Moon size={ICON_SIZE.xs} weight={ICON_WEIGHT.nav} />
                     ) : when === todayIso ? (
-                      <Star size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                      <Star size={ICON_SIZE.xs} weight={ICON_WEIGHT.nav} />
                     ) : someday ? (
-                      <Archive size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                      <Archive size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                     ) : (
-                      <Calendar size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                      <CalendarBlank size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                     )}
                     <span>
                       {someday
@@ -378,7 +378,7 @@ export function QuickEntryModal({
                       });
                     }}
                   >
-                    <Flag size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    <Flag size={ICON_SIZE.xs} weight={deadline ? ICON_WEIGHT.nav : ICON_WEIGHT.ui} />
                     <span>
                       {deadline
                         ? formatShortDate(deadline, todayIso, locale)

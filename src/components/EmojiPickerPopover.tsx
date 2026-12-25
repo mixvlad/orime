@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react";
 import { useLocale } from "../i18n";
-import { ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
+import { ICON_SIZE, ICON_WEIGHT, IconButton } from "./ui";
 
 const EMOJI_PRESETS = [
   "⏰", "✅", "📋", "📝", "📌", "🎯", "🔥", "⚡",
@@ -80,7 +80,7 @@ export function EmojiPickerPopover({
               onClose();
             }}
           >
-            <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+            <X size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
           </IconButton>
         )}
       </div>

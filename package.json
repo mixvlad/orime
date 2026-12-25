@@ -17,8 +17,8 @@
     "@blocknote/react": "latest",
     "@mantine/core": "^8.3.11",
     "@mantine/hooks": "^8.3.11",
+    "@phosphor-icons/react": "^2.1.10",
     "gray-matter": "^4.0.3",
-    "lucide-react": "^0.511.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

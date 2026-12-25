@@ -1,6 +1,6 @@
-import { X } from "lucide-react";
+import { X } from "@phosphor-icons/react";
 import { useLocale } from "../i18n";
-import { ICON_SIZE, ICON_STROKE, IconButton } from "./ui";
+import { ICON_SIZE, ICON_WEIGHT, IconButton } from "./ui";
 
 interface ShortcutsModalProps {
   onClose: () => void;
@@ -26,7 +26,7 @@ export function ShortcutsModal({ onClose }: ShortcutsModalProps) {
         <div className="shortcuts-head">
           <h2>{t.shortcutsTitle}</h2>
           <IconButton size="sm" tooltip={t.close} shortcut="Esc" onClick={onClose}>
-            <X size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+            <X size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
           </IconButton>
         </div>
         <div className="shortcuts-list">

@@ -26,21 +26,21 @@ import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/mantine/style.css";
 import {
   CheckSquare,
-  Code2,
+  Code,
   Copy,
-  GripVertical,
-  Heading1,
-  Heading2,
-  Heading3,
-  List,
-  ListOrdered,
+  DotsSixVertical,
+  ListBullets,
+  ListNumbers,
   Plus,
-  Quote,
-  Type,
-} from "lucide-react";
+  Quotes,
+  TextHOne,
+  TextHThree,
+  TextHTwo,
+  TextT,
+} from "@phosphor-icons/react";
 import { uploadAttachment } from "../api";
 import { useLocale } from "../i18n";
-import { AppTooltip, ICON_SIZE, ICON_STROKE } from "./ui";
+import { AppTooltip, ICON_SIZE, ICON_WEIGHT } from "./ui";
 import {
   preprocessMarkdownForBlockNote,
   serializeBlocksToMarkdown,
@@ -445,21 +445,21 @@ function getActiveBlocks(editor: any): any[] {
 function iconForTarget(t: TurnIntoTarget) {
   switch (t.type) {
     case "checkListItem":
-      return <CheckSquare size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      return <CheckSquare size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
     case "paragraph":
-      return <Type size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      return <TextT size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
     case "heading":
-      if (t.level === 1) return <Heading1 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
-      if (t.level === 2) return <Heading2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
-      return <Heading3 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      if (t.level === 1) return <TextHOne size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
+      if (t.level === 2) return <TextHTwo size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
+      return <TextHThree size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
     case "bulletListItem":
-      return <List size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      return <ListBullets size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
     case "numberedListItem":
-      return <ListOrdered size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      return <ListNumbers size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
     case "quote":
-      return <Quote size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      return <Quotes size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
     case "codeBlock":
-      return <Code2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />;
+      return <Code size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />;
   }
 }
 
@@ -524,7 +524,7 @@ function CustomDragHandleMenu() {
         onClick={duplicateBlock}
       >
         <span className="turn-into-item-row">
-          <Copy size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+          <Copy size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
           <span>{t.duplicate}</span>
         </span>
       </Components.Generic.Menu.Item>
@@ -571,7 +571,7 @@ function OrimeAddBlockButton() {
         icon={
           <Plus
             size={ICON_SIZE.md}
-            strokeWidth={ICON_STROKE}
+            weight={ICON_WEIGHT.ui}
             data-test="dragHandleAdd"
           />
         }
@@ -622,9 +622,9 @@ function OrimeDragHandleButton() {
             }}
             className="bn-button"
             icon={
-              <GripVertical
+              <DotsSixVertical
                 size={ICON_SIZE.md}
-                strokeWidth={ICON_STROKE}
+                weight={ICON_WEIGHT.ui}
                 data-test="dragHandle"
               />
             }

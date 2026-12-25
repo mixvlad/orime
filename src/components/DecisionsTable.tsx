@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { CheckCircle2, Clock } from "lucide-react";
+import { CheckCircle, Clock } from "@phosphor-icons/react";
 import type { TreeNode } from "../api";
 import { useLocale } from "../i18n";
 import { isDecisionPath } from "../utils/paths";
-import { AppTooltip, ICON_SIZE, ICON_STROKE } from "./ui";
+import { AppTooltip, ICON_SIZE, ICON_WEIGHT } from "./ui";
 
 interface DecisionsTableProps {
   files: TreeNode[];
@@ -117,9 +117,9 @@ export function DecisionsTable({
                         onClick={() => onToggleStatus(file.path, status)}
                       >
                         {isDone ? (
-                          <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                          <CheckCircle size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                         ) : (
-                          <Clock size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                          <Clock size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                         )}
                         <span>{isDone ? t.decisionStatusDone : t.decisionStatusOpen}</span>
                       </button>

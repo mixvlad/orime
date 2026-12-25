@@ -1190,7 +1190,7 @@ body,
   line-height: 1.58;
 }
 
-/* BlockNote side-menu (+ and ⠿) — unified Lucide 16px / stroke 1.65 (Variant B) */
+/* BlockNote side-menu (+ and ⠿) — unified Phosphor 16px (Variant B/C) */
 .bn-mantine .bn-side-menu {
   height: 24px !important;
   display: inline-flex !important;

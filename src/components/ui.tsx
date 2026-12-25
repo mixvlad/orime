@@ -5,8 +5,12 @@ import { Tooltip, type FloatingPosition, type TooltipProps } from "@mantine/core
  * Orime Design System — Icon & Interactive Primitives
  *
  * Single source of truth for:
+ * - Icon pack: Phosphor Icons (MIT)
  * - Icon optical scale: xs (12), sm (14), md (16), lg (22), xl (26)
- * - Unified outline stroke weight: 1.65 (crisp and quiet at 14-16px)
+ * - Icon weights:
+ *   - nav ("fill"): solid colored silhouettes for primary navigation, folders & view anchors
+ *   - ui ("regular"): quiet outline for toolbars, utility controls, editor menus & block handles
+ *   - bold ("bold"): crisp checkmarks inside small checkboxes & FAB
  * - Instant group-aware tooltips via Mantine Tooltip.Group
  * - Mandatory tooltips on every IconButton (enforced at the type level)
  */
@@ -18,9 +22,11 @@ export const ICON_SIZE = {
   xl: 26,
 } as const;
 
-export const ICON_STROKE = 1.65;
-export const ICON_STROKE_HEADING = 1.75;
-export const ICON_STROKE_CHECK = 2.75;
+export const ICON_WEIGHT = {
+  nav: "fill",
+  ui: "regular",
+  bold: "bold",
+} as const;
 
 export interface AppTooltipProps
   extends Omit<TooltipProps, "label" | "children" | "position" | "disabled"> {

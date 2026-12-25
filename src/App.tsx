@@ -1,38 +1,38 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MantineProvider, Tooltip } from "@mantine/core";
 import {
-  BookCheck,
-  Calendar,
-  CheckCircle2,
-  ChevronDown,
-  ChevronRight,
+  ArrowCounterClockwise,
+  ArrowSquareOut,
+  ArrowsClockwise,
+  BookBookmark,
+  CalendarBlank,
+  CaretDown,
+  CaretRight,
+  CheckCircle,
   Clock,
-  ExternalLink,
-  FileDown,
-  FilePlus2,
+  DotsThree,
+  FileArrowDown,
+  FilePlus,
   FileText,
   Folder,
   FolderOpen,
   FolderPlus,
   GitBranch,
-  HelpCircle,
-  Inbox,
-  Layers,
+  MagnifyingGlass,
   Moon,
-  MoreHorizontal,
-  PanelLeft,
-  Pencil,
+  PencilSimple,
   Plus,
-  RefreshCw,
-  RotateCcw,
-  Search,
+  Question,
+  SidebarSimple,
   SlidersHorizontal,
-  Smile,
+  Smiley,
+  Stack,
   Star,
   Sun,
-  Table2,
-  Trash2,
-} from "lucide-react";
+  Table,
+  Trash,
+  Tray,
+} from "@phosphor-icons/react";
 import {
   archiveDoneTasks,
   commitGit,
@@ -63,7 +63,7 @@ import { QuickEntryModal } from "./components/QuickEntryModal";
 import { QuickFindModal } from "./components/QuickFindModal";
 import { ShortcutsModal } from "./components/ShortcutsModal";
 import { TasksView, type TasksViewMode } from "./components/TasksView";
-import { AppTooltip, ICON_SIZE, ICON_STROKE, IconButton } from "./components/ui";
+import { AppTooltip, ICON_SIZE, ICON_WEIGHT, IconButton } from "./components/ui";
 import { useLocale } from "./i18n";
 import { todayIsoLocal } from "./utils/dateParser";
 import { isArchivedPath, isDecisionPath, isDonePath } from "./utils/paths";
@@ -1315,9 +1315,9 @@ export function App() {
                   }}
                 >
                   {isOpen ? (
-                    <ChevronDown size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                    <CaretDown size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                   ) : (
-                    <ChevronRight size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                    <CaretRight size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                   )}
                 </span>
               </AppTooltip>
@@ -1331,7 +1331,7 @@ export function App() {
                   ) : (
                     <FileText
                       size={ICON_SIZE.sm}
-                      strokeWidth={ICON_STROKE}
+                      weight={ICON_WEIGHT.ui}
                       style={{ flexShrink: 0, opacity: 0.68 }}
                     />
                   )}
@@ -1361,7 +1361,7 @@ export function App() {
                     handleCreateNote(folderPath);
                   }}
                 >
-                  <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <Plus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                 </span>
               </AppTooltip>
             </div>
@@ -1423,9 +1423,9 @@ export function App() {
             >
               <span className="tree-chevron">
                 {isOpen ? (
-                  <ChevronDown size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <CaretDown size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                 ) : (
-                  <ChevronRight size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <CaretRight size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                 )}
               </span>
               <AppTooltip label={t.changeFolderIcon} position="right">
@@ -1436,9 +1436,9 @@ export function App() {
                   {icon ? (
                     icon
                   ) : isOpen ? (
-                    <FolderOpen size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                    <FolderOpen size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                   ) : (
-                    <Folder size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                    <Folder size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                   )}
                 </span>
               </AppTooltip>
@@ -1451,7 +1451,7 @@ export function App() {
                     handleCreateNote(folderPath);
                   }}
                 >
-                  <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <Plus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                 </span>
               </AppTooltip>
               <AppTooltip label={t.renameFolder}>
@@ -1462,7 +1462,7 @@ export function App() {
                     handleRenameFolder(folderPath, node.name);
                   }}
                 >
-                  <Pencil size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                  <PencilSimple size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                 </span>
               </AppTooltip>
               <AppTooltip label={t.deleteFolder}>
@@ -1473,7 +1473,7 @@ export function App() {
                     handleDeleteFolder(folderPath, node.name);
                   }}
                 >
-                  <Trash2 size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                  <Trash size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                 </span>
               </AppTooltip>
             </div>
@@ -1527,7 +1527,7 @@ export function App() {
               ) : (
                 <FileText
                   size={ICON_SIZE.sm}
-                  strokeWidth={ICON_STROKE}
+                  weight={ICON_WEIGHT.ui}
                   style={{ flexShrink: 0, opacity: 0.68 }}
                 />
               )}
@@ -1609,7 +1609,7 @@ export function App() {
                 tooltipPosition="bottom"
                 onClick={() => setQuickEntryOpen(true)}
               >
-                <Plus size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                <Plus size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} />
               </IconButton>
               <IconButton
                 size="md"
@@ -1618,7 +1618,7 @@ export function App() {
                 tooltipPosition="bottom"
                 onClick={() => setSidebarOpen(false)}
               >
-                <PanelLeft size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                <SidebarSimple size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} />
               </IconButton>
             </div>
           </div>
@@ -1629,7 +1629,7 @@ export function App() {
               className="nav-action nav-search-btn"
               onClick={() => setSearchOpen(true)}
             >
-              <Search size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              <MagnifyingGlass size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
               <span>{t.search}</span>
               <span className="nav-kbd">⌘K</span>
             </button>
@@ -1642,7 +1642,7 @@ export function App() {
                 }`}
                 onClick={() => openNote("Inbox.md")}
               >
-                <Inbox size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon inbox" />
+                <Tray size={ICON_SIZE.md} weight={ICON_WEIGHT.nav} className="pin-icon inbox" />
                 <span>{t.inbox}</span>
                 {inboxCount > 0 && (
                   <span className="nav-badge inbox">{inboxCount}</span>
@@ -1656,7 +1656,7 @@ export function App() {
                 }`}
                 onClick={() => openTasksView("today", "push")}
               >
-                <Star size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon today" />
+                <Star size={ICON_SIZE.md} weight={ICON_WEIGHT.nav} className="pin-icon today" />
                 <span>{t.today}</span>
                 {todayCount > 0 && (
                   <span className="nav-count">{todayCount}</span>
@@ -1670,7 +1670,7 @@ export function App() {
                 }`}
                 onClick={() => openTasksView("upcoming", "push")}
               >
-                <Calendar size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon upcoming" />
+                <CalendarBlank size={ICON_SIZE.md} weight={ICON_WEIGHT.nav} className="pin-icon upcoming" />
                 <span>{t.upcoming}</span>
                 {upcomingCount > 0 && (
                   <span className="nav-count">{upcomingCount}</span>
@@ -1684,7 +1684,7 @@ export function App() {
                 }`}
                 onClick={() => openTasksView("all", "push")}
               >
-                <Layers size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon all" />
+                <Stack size={ICON_SIZE.md} weight={ICON_WEIGHT.nav} className="pin-icon all" />
                 <span>{t.allTasks}</span>
                 {allActiveTasksCount > 0 && (
                   <span className="nav-count">{allActiveTasksCount}</span>
@@ -1697,7 +1697,7 @@ export function App() {
                   className={`nav-action ${view.kind === "decisions-table" ? "active" : ""}`}
                   onClick={() => openDecisionsTable("push")}
                 >
-                  <Table2 size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon decisions" />
+                  <Table size={ICON_SIZE.md} weight={ICON_WEIGHT.nav} className="pin-icon decisions" />
                   <span>{t.decisions}</span>
                   {openDecisionsCount > 0 && (
                     <span className="nav-badge">{openDecisionsCount}</span>
@@ -1713,7 +1713,7 @@ export function App() {
                   }`}
                   onClick={() => openNote(latestDoneFile.path)}
                 >
-                  <BookCheck size={ICON_SIZE.md} strokeWidth={ICON_STROKE} className="pin-icon logbook" />
+                  <BookBookmark size={ICON_SIZE.md} weight={ICON_WEIGHT.nav} className="pin-icon logbook" />
                   <span>{t.logbook}</span>
                   {doneMonthCount > 0 && (
                     <span className="nav-count">{doneMonthCount}</span>
@@ -1731,14 +1731,14 @@ export function App() {
                 tooltip={t.newPage}
                 onClick={() => handleCreateNote("")}
               >
-                <FilePlus2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <FilePlus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
               </IconButton>
               <IconButton
                 size="sm"
                 tooltip={t.newFolder}
                 onClick={() => handleCreateFolder("")}
               >
-                <FolderPlus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <FolderPlus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
               </IconButton>
             </div>
           </div>
@@ -1777,7 +1777,7 @@ export function App() {
                     className="demo-bar-btn"
                     onClick={handleResetDemo}
                   >
-                    <RotateCcw size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                    <ArrowCounterClockwise size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                     <span>{t.demoReset}</span>
                   </button>
                 </AppTooltip>
@@ -1788,7 +1788,7 @@ export function App() {
                   className="demo-bar-btn"
                 >
                   <span>{t.demoGithub}</span>
-                  <ExternalLink size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                  <ArrowSquareOut size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                 </a>
               </div>
             </div>
@@ -1806,7 +1806,7 @@ export function App() {
                   className={`footer-chip ${git.dirty > 0 ? "dirty" : "clean"}`}
                   onClick={handleGitCommit}
                 >
-                  <GitBranch size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <GitBranch size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                   <span>{git.dirty > 0 ? `Git · ${git.dirty}` : "Git ✓"}</span>
                 </button>
               </AppTooltip>
@@ -1837,7 +1837,7 @@ export function App() {
                 tooltip={t.shortcuts}
                 onClick={() => setShortcutsOpen(true)}
               >
-                <HelpCircle size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                <Question size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} />
               </IconButton>
               <IconButton
                 size="md"
@@ -1845,7 +1845,7 @@ export function App() {
                 aria-label={t.importNotionAria}
                 onClick={() => notionFileInputRef.current?.click()}
               >
-                <FileDown size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                <FileArrowDown size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} />
               </IconButton>
               <IconButton
                 size="md"
@@ -1856,9 +1856,9 @@ export function App() {
                 }
               >
                 {colorScheme === "light" ? (
-                  <Moon size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                  <Moon size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} />
                 ) : (
-                  <Sun size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                  <Sun size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} />
                 )}
               </IconButton>
             </div>
@@ -1876,7 +1876,7 @@ export function App() {
                   tooltipPosition="bottom"
                   onClick={() => setSidebarOpen(true)}
                 >
-                  <PanelLeft size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                  <SidebarSimple size={ICON_SIZE.md} weight={ICON_WEIGHT.ui} />
                 </IconButton>
               )}
               <div className="breadcrumbs">
@@ -1916,7 +1916,7 @@ export function App() {
                   className="topbar-btn qe-topbar-btn"
                   onClick={() => setQuickEntryOpen(true)}
                 >
-                  <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <Plus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                   <span>{t.quickEntryShort}</span>
                 </button>
               </AppTooltip>
@@ -1934,7 +1934,7 @@ export function App() {
                         disabled={archivingDone}
                         onClick={handleArchiveDone}
                       >
-                        <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                        <CheckCircle size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                         <span>
                           {archivingDone ? t.movingDone : t.moveDoneBtn(checkedCount)}
                         </span>
@@ -1947,7 +1947,7 @@ export function App() {
                       className="external-banner"
                       onClick={() => openNote(note.path)}
                     >
-                      <RefreshCw size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                      <ArrowsClockwise size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                       <span>{t.externalReload}</span>
                     </button>
                   )}
@@ -1969,7 +1969,7 @@ export function App() {
                       aria-expanded={pageMenuOpen}
                       onClick={() => setPageMenuOpen((v) => !v)}
                     >
-                      <MoreHorizontal size={ICON_SIZE.md} strokeWidth={ICON_STROKE} />
+                      <DotsThree size={ICON_SIZE.md} weight={ICON_WEIGHT.bold} />
                     </IconButton>
                     {pageMenuOpen && (
                       <div className="page-menu" role="menu">
@@ -1982,7 +1982,7 @@ export function App() {
                             handleAddProperty();
                           }}
                         >
-                          <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                          <Plus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                           <span>{t.addProperty}</span>
                         </button>
                         {hasTechnicalProps && (
@@ -1995,7 +1995,7 @@ export function App() {
                               setPageMenuOpen(false);
                             }}
                           >
-                            <SlidersHorizontal size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                            <SlidersHorizontal size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                             <span>
                               {showAllProps ? t.hideMetaProps : t.showMetaProps}
                             </span>
@@ -2011,7 +2011,7 @@ export function App() {
                             handleDeleteCurrent();
                           }}
                         >
-                          <Trash2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                          <Trash size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                           <span>{t.deletePage}</span>
                         </button>
                         {hasTechnicalProps && (
@@ -2101,7 +2101,7 @@ export function App() {
                           openEmojiPicker(ev, "file", note.path, "")
                         }
                       >
-                        <Smile size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                        <Smiley size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                         <span>{t.addIcon}</span>
                       </button>
                     </div>
@@ -2157,9 +2157,9 @@ export function App() {
                                   onClick={handleToggleCurrentStatus}
                                 >
                                   {isDone ? (
-                                    <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                                    <CheckCircle size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                                   ) : (
-                                    <Clock size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                                    <Clock size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                                   )}
                                   <span>{String(val)}</span>
                                 </button>
@@ -2193,7 +2193,7 @@ export function App() {
                         className="add-prop-btn"
                         onClick={handleAddProperty}
                       >
-                        <Plus size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                        <Plus size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                         <span>{t.addProperty}</span>
                       </button>
                     )}
@@ -2228,7 +2228,7 @@ export function App() {
           onClick={() => setQuickEntryOpen(true)}
           aria-label={t.quickEntry}
         >
-          <Plus size={ICON_SIZE.lg} strokeWidth={ICON_STROKE} />
+          <Plus size={ICON_SIZE.lg} weight={ICON_WEIGHT.bold} />
         </button>
 
         {searchOpen && (

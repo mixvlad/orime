@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive,
-  Calendar,
+  ArrowSquareOut,
+  CalendarBlank,
   Check,
-  CheckCircle2,
-  ExternalLink,
+  CheckCircle,
   FileText,
   Flag,
-  FolderKanban,
-  Layers,
+  Kanban,
   ListChecks,
+  MagnifyingGlass,
   Moon,
   Paperclip,
   Plus,
-  Search,
+  Stack,
   Star,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import {
   type AggregatedTask,
   type TaskSubItem,
@@ -36,9 +36,7 @@ import { InlineMarkdownText } from "./InlineMarkdownText";
 import {
   AppTooltip,
   ICON_SIZE,
-  ICON_STROKE,
-  ICON_STROKE_CHECK,
-  ICON_STROKE_HEADING,
+  ICON_WEIGHT,
 } from "./ui";
 
 export type TasksViewMode = "today" | "upcoming" | "all";
@@ -432,7 +430,7 @@ export function TasksView({
               onClick={() => handleToggleTask(task)}
               aria-label={task.checked ? t.uncheckTaskAria : t.checkTaskAria}
             >
-              {task.checked && <Check size={ICON_SIZE.xs} strokeWidth={ICON_STROKE_CHECK} />}
+              {task.checked && <Check size={ICON_SIZE.xs} weight={ICON_WEIGHT.bold} />}
             </button>
             <input
               className={`tv-sheet-title ${task.checked ? "checked" : ""}`}
@@ -462,7 +460,7 @@ export function TasksView({
                   {task.fileName}
                   {task.section ? ` · ${task.section}` : ""}
                 </span>
-                <ExternalLink size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} style={{ flexShrink: 0 }} />
+                <ArrowSquareOut size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} style={{ flexShrink: 0 }} />
               </button>
             </AppTooltip>
           </div>
@@ -509,7 +507,7 @@ export function TasksView({
                   onClick={() => handleToggleSubtask(task, sub)}
                   aria-label={sub.checked ? t.uncheckStepAria : t.checkStepAria}
                 >
-                  {sub.checked && <Check size={10} strokeWidth={ICON_STROKE_CHECK} />}
+                  {sub.checked && <Check size={10} weight={ICON_WEIGHT.bold} />}
                 </button>
                 <span className="tv-sub-text">
                   <InlineMarkdownText
@@ -521,7 +519,7 @@ export function TasksView({
               </div>
             ))}
             <div className="tv-sub-add">
-              <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} className="tv-sub-add-ico" />
+              <Plus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} className="tv-sub-add-ico" />
               <input
                 className="tv-sub-input"
                 value={newSubtask}
@@ -552,13 +550,13 @@ export function TasksView({
               onClick={(e) => openPicker(e, "when", task)}
             >
               {task.evening ? (
-                <Moon size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <Moon size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
               ) : task.when === todayIso ? (
-                <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <Star size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
               ) : task.someday ? (
-                <Archive size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <Archive size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
               ) : (
-                <Calendar size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <CalendarBlank size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
               )}
               <span>{whenLabel || t.whenBtn}</span>
             </button>
@@ -571,7 +569,7 @@ export function TasksView({
                 }`}
                 onClick={(e) => openPicker(e, "deadline", task)}
               >
-                <Flag size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <Flag size={ICON_SIZE.sm} weight={deadlineInfo ? ICON_WEIGHT.nav : ICON_WEIGHT.ui} />
                 <span>
                   {deadlineInfo
                     ? (() => {
@@ -622,7 +620,7 @@ export function TasksView({
           }}
           aria-label={task.checked ? t.uncheckTaskAria : t.checkTaskAria}
         >
-          {task.checked && <Check size={11} strokeWidth={3} />}
+          {task.checked && <Check size={11} weight={ICON_WEIGHT.bold} />}
         </button>
 
         {showYellowDot && (
@@ -645,7 +643,7 @@ export function TasksView({
           {subTotal > 0 && (
             <AppTooltip label={t.stepsTitle(subDone, subTotal)}>
               <span className="tv-meta-chip">
-                <ListChecks size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                <ListChecks size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                 <span>
                   {subDone}/{subTotal}
                 </span>
@@ -655,14 +653,14 @@ export function TasksView({
           {task.noteLines.length > 0 && (
             <AppTooltip label={t.hasNoteTitle}>
               <span className="tv-meta-chip icon-only">
-                <FileText size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                <FileText size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
               </span>
             </AppTooltip>
           )}
           {task.images.length > 0 && (
             <AppTooltip label={t.attachmentsTitle(task.images.length)}>
               <span className="tv-meta-chip">
-                <Paperclip size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                <Paperclip size={ICON_SIZE.xs} weight={ICON_WEIGHT.ui} />
                 {task.images.length > 1 && <span>{task.images.length}</span>}
               </span>
             </AppTooltip>
@@ -688,9 +686,9 @@ export function TasksView({
                 onClick={(e) => openPicker(e, "when", task)}
               >
                 {task.evening ? (
-                  <Moon size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                  <Moon size={ICON_SIZE.xs} weight={ICON_WEIGHT.nav} />
                 ) : task.when === todayIso ? (
-                  <Star size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                  <Star size={ICON_SIZE.xs} weight={ICON_WEIGHT.nav} />
                 ) : null}
                 <span>{whenLabel}</span>
               </button>
@@ -703,7 +701,7 @@ export function TasksView({
                 className={`tv-deadline-pill ${deadlineInfo.tone}`}
                 onClick={(e) => openPicker(e, "deadline", task)}
               >
-                <Flag size={ICON_SIZE.xs} strokeWidth={ICON_STROKE} />
+                <Flag size={ICON_SIZE.xs} weight={ICON_WEIGHT.nav} />
                 <span>{deadlineInfo.text}</span>
               </button>
             </AppTooltip>
@@ -725,7 +723,7 @@ export function TasksView({
                     });
                   }}
                 >
-                  <Star size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <Star size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                 </button>
               </AppTooltip>
             )}
@@ -746,7 +744,7 @@ export function TasksView({
       if (daytime.length === 0 && evening.length === 0) {
         return (
           <div className="tv-empty-state">
-            <Star size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} className="tv-empty-ico" />
+            <Star size={ICON_SIZE.xl} weight={ICON_WEIGHT.ui} className="tv-empty-ico" />
             <p className="tv-empty-title">{t.todayEmptyTitle}</p>
             <p className="tv-empty-sub">{t.todayEmptySub}</p>
             <div className="tv-empty-actions">
@@ -810,7 +808,7 @@ export function TasksView({
           {evening.length > 0 && (
             <section className="tv-section evening-section">
               <div className="tv-heading evening">
-                <Moon size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                <Moon size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                 <span>{t.evening}</span>
                 <small>{evening.length}</small>
               </div>
@@ -827,7 +825,7 @@ export function TasksView({
       if (filteredTasks.length === 0) {
         return (
           <div className="tv-empty-state">
-            <Calendar size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} className="tv-empty-ico muted" />
+            <CalendarBlank size={ICON_SIZE.xl} weight={ICON_WEIGHT.ui} className="tv-empty-ico muted" />
             <p className="tv-empty-title">
               {upcomingTab === "deadlines"
                 ? t.upcomingDeadlinesEmpty
@@ -1011,11 +1009,11 @@ export function TasksView({
           <div className="tv-header-left">
             <div className="tv-title-row">
               {mode === "today" ? (
-                <Star size={ICON_SIZE.lg} strokeWidth={ICON_STROKE_HEADING} className="tv-head-ico today" />
+                <Star size={ICON_SIZE.lg} weight={ICON_WEIGHT.nav} className="tv-head-ico today" />
               ) : mode === "upcoming" ? (
-                <Calendar size={ICON_SIZE.lg} strokeWidth={ICON_STROKE_HEADING} className="tv-head-ico upcoming" />
+                <CalendarBlank size={ICON_SIZE.lg} weight={ICON_WEIGHT.nav} className="tv-head-ico upcoming" />
               ) : (
-                <Layers size={ICON_SIZE.lg} strokeWidth={ICON_STROKE_HEADING} className="tv-head-ico all" />
+                <Stack size={ICON_SIZE.lg} weight={ICON_WEIGHT.nav} className="tv-head-ico all" />
               )}
               <h1 className="tv-title">
                 {mode === "today"
@@ -1042,7 +1040,7 @@ export function TasksView({
                   disabled={archiving}
                   onClick={handleArchiveChecked}
                 >
-                  <CheckCircle2 size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <CheckCircle size={ICON_SIZE.sm} weight={ICON_WEIGHT.nav} />
                   <span>
                     {archiving
                       ? t.movingDone
@@ -1058,7 +1056,7 @@ export function TasksView({
                   className={`tv-ghost-btn ${groupBySource ? "active" : ""}`}
                   onClick={() => setGroupBySource((v) => !v)}
                 >
-                  <FolderKanban size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+                  <Kanban size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
                   <span>{t.groupByProject}</span>
                 </button>
               </AppTooltip>
@@ -1070,7 +1068,7 @@ export function TasksView({
                 onOpenQuickEntry(mode === "today" ? { when: todayIso } : undefined)
               }
             >
-              <Plus size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              <Plus size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
               <span>{t.addTaskBtn}</span>
             </button>
           </div>
@@ -1126,7 +1124,7 @@ export function TasksView({
             </div>
 
             <label className="tv-filter-input-wrap">
-              <Search size={ICON_SIZE.sm} strokeWidth={ICON_STROKE} />
+              <MagnifyingGlass size={ICON_SIZE.sm} weight={ICON_WEIGHT.ui} />
               <input
                 className="tv-filter-input"
                 value={filterText}
